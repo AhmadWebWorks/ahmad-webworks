@@ -135,3 +135,25 @@ test("generic price questions explain there is no published starting price and r
   assert.match(out.answer,/doesn't offer fixed packages or publish a standard starting price/i);
   assert.match(out.answer,/contact\.html/);
 });
+
+
+test("project-start question routes to the four-step process, not the portfolio",()=>{
+  const out=engine.answerQuestion({question:"How does a project start?",knowledge:[
+    ...knowledge,
+    {id:"dua",category:"portfolio",title:"Dua Boutique live project",content:"Dua Boutique is a live storefront project.",keywords:["Dua Boutique","project"],priority:100,status:"approved",is_public:true}
+  ]});
+  assert.equal(out.intent,"process");
+  assert.match(out.answer,/Discover/);
+  assert.match(out.answer,/Plan/);
+  assert.match(out.answer,/Build/);
+  assert.match(out.answer,/Deliver/);
+  assert.doesNotMatch(out.answer,/Dua Boutique/);
+});
+test("other explicit portfolio questions still show the live portfolio",()=>{
+  const out=engine.answerQuestion({question:"Do you have a project?",knowledge:[
+    ...knowledge,
+    {id:"dua",category:"portfolio",title:"Dua Boutique live project",content:"Dua Boutique is a live storefront project.",keywords:["Dua Boutique","project"],priority:100,status:"approved",is_public:true}
+  ]});
+  assert.equal(out.intent,"portfolio");
+  assert.match(out.answer,/Dua Boutique/);
+});
