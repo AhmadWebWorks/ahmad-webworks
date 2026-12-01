@@ -18,8 +18,8 @@
 
   const INTENTS = [
     { name:"pricing", category:"pricing", terms:["price","pricing","cost","charges","budget","quote","quotation","estimate","packages","rate","how much","afford","sufficient","enough","dollar","usd","pkr","rupees","cheap","expensive"] },
-    { name:"services", category:"service", terms:["service","services","website design","web design","development","responsive","mobile friendly","redesign","website improvement","fix website"] },
-    { name:"portfolio", category:"portfolio", terms:["portfolio","projects","project","work samples","examples","case study","dua boutique","online store","ecommerce","business dashboard","creative portfolio"] },
+    { name:"services", category:"service", terms:["service","services","website design","web design","web development","website development","responsive","mobile friendly","redesign","website improvement","fix website"] },
+    { name:"portfolio", category:"portfolio", terms:["portfolio","projects","work samples","examples","case study","dua boutique","online store","ecommerce","business dashboard","creative portfolio"] },
     { name:"contact", category:"contact", terms:["contact","email","whatsapp","phone","reach you","get in touch","social media","facebook"] },
     { name:"process", category:"process", terms:["start a project","get started","begin","process","workflow","steps","project inquiry","project brief","scope","deliverables"] },
     { name:"timeline", category:"pricing", terms:["timeline","how long","duration","deadline","delivery time","when finish","turnaround"] },
@@ -47,7 +47,7 @@
     const q = normalize(question);
     if (/\b(hire|hiring|recruit|recruiting|vacanc|job opening|career|employment|internship|team member)\b/.test(q))
       return { name:"recruitment", category:"policy", score:10 };
-    if (/\b(cricket|football|soccer|weather|politics|recipe|homework|exam|movie|anime|game score|stock price|election)\b/.test(q))
+    if (/\\b(cricket|football|soccer|weather|politics|recipe|homework|exam|movie|anime|game score|stock price|election)\\b/.test(q) ||\n        /\\bwhether\\s+(?:a\\s+)?(?:project|development)\\b/.test(q))
       return { name:"off_topic", category:null, score:10 };
 
     // Project-start questions must be classified before the generic "project" portfolio signal.
@@ -183,7 +183,7 @@
       const contactRecord = knowledge.find(r => r && r.category === "contact" && r.status === "approved" && r.is_public !== false &&
         /wa\.me\/|contact page/i.test(r.content || ""));
       const contactUrl = "https://ahmadwebworks.dev/contact.html";
-      const whatsappUrl = "https://wa.me/923704513823";
+      const whatsappUrl = "https://wa.me/923704513823";\n      const emailUrl = "mailto:ahmadhassankhan79@gmail.com";
       const hasProjectRequest = /\b(i need|i want|we need|we want|looking for|require|build|create|develop|make)\b/.test(q) &&
         /\b(website|websites|site|company|business|store|online shop)\b/.test(q);
       const hasScope = /\b\d+\s*(page|pages)\b|\b(home|projects|services|team|about|contact)\b/.test(q);
@@ -191,9 +191,9 @@
         return result("Yes, Ahmad WebWorks can discuss your website project. We don't publish a fixed starting price or package rate; the quote depends on the agreed pages, features and content. To request a quote, use our project inquiry page: " + contactUrl + " or use this direct link: " + whatsappUrl, "pricing", 1, [...ids, ...(contactRecord?.id ? [contactRecord.id] : [])]);
       }
       if (/\b(sufficient|enough|afford|budget|dollars?|usd|pkr|rupees?)\b/.test(q) || /(?:^|\s)(?:rs\.?|₨|\$)\s?\d/.test(q)) {
-        return result("We don't publish a standard starting price, so I can't confirm whether that budget is sufficient. Costs depend on the pages, features and content. Share your requirements through our project inquiry page: " + contactUrl, "pricing", 1, [...ids, ...(contactRecord?.id ? [contactRecord.id] : [])]);
+        return result("We don't publish a standard starting price, so I can't confirm whether that budget is sufficient. Costs depend on the pages, features and content. Share your requirements through our project inquiry page: " + contactUrl + " or WhatsApp: " + whatsappUrl + " or email: " + emailUrl, "pricing", 1, [...ids, ...(contactRecord?.id ? [contactRecord.id] : [])]);
       }
-      return result("Ahmad WebWorks doesn't offer fixed packages or publish a standard starting price. Each quote depends on the pages, features and content. For a project quote, contact us here: " + contactUrl + " or WhatsApp: " + whatsappUrl, "pricing", 1, [...ids, ...(contactRecord?.id ? [contactRecord.id] : [])]);
+      return result("Ahmad WebWorks doesn't offer fixed packages or publish a standard starting price. Each quote depends on the pages, features and content. For a project quote, contact us here: " + contactUrl + " or WhatsApp: " + whatsappUrl + " or email: " + emailUrl, "pricing", 1, [...ids, ...(contactRecord?.id ? [contactRecord.id] : [])]);
     }
 
     if (intent?.name === "timeline") {
