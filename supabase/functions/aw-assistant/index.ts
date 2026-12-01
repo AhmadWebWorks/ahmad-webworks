@@ -12,7 +12,7 @@ type EngineResult = {
 };
 
 const allowedOrigins = new Set([
-  "https://ahmadwebworks.github.io",
+  "https://ahmadwebworks.dev",
   "https://rawcdn.githack.com"
 ]);
 const CONSENT_VERSION = "2026-11-25-v1";
