@@ -175,7 +175,7 @@ test("obvious whether typos beside generic keywords are redirected instead of mi
   }
 });
 test("a lone generic project or development keyword does not trigger portfolio or services",()=>{
-  for (const question of ["Today's project","I'm a development"]) {
+  for (const question of ["Today's project","I'm a development","development"]) {
     const out=engine.answerQuestion({question,knowledge});
     assert.equal(out.intent,"fallback",question);
     assert.match(out.answer,/I don't have verified information/i);
