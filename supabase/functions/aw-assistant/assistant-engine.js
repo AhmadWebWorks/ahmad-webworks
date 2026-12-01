@@ -178,7 +178,7 @@
       const ids = priceRecord?.id ? [priceRecord.id] : [];
       const contactRecord = knowledge.find(r => r && r.category === "contact" && r.status === "approved" && r.is_public !== false &&
         /wa\.me\/|contact page/i.test(r.content || ""));
-      const contactUrl = "https://ahmadwebworks.github.io/ahmad-webworks/contact.html";
+      const contactUrl = "https://ahmadwebworks.dev/contact.html";
       const whatsappUrl = "https://wa.me/923704513823";
       const hasProjectRequest = /\b(i need|i want|we need|we want|looking for|require|build|create|develop|make)\b/.test(q) &&
         /\b(website|websites|site|company|business|store|online shop)\b/.test(q);
