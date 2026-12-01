@@ -220,6 +220,13 @@
         knowledge.filter(r => r && r.category === "service" && r.status === "approved" && r.is_public !== false).map(r => r.id).filter(Boolean));
     }
 
+    // Do not retrieve knowledge from one or two generic keywords without a clear intent.
+    const queryTokens = tokens(q);
+    const genericSignals = new Set(["project","projects","development","service","services","website","websites","site","work"]);
+    if (!intent && queryTokens.length <= 2 && queryTokens.some(word => genericSignals.has(word))) {
+      return result("I don't have verified information about that yet. I can help with Ahmad WebWorks services, projects, pricing or project inquiries.", "fallback", 0, []);
+    }
+
     if (intent?.name === "portfolio") {
       const conceptName = /business dashboard/i.test(question) ? "business dashboard" :
         /creative portfolio/i.test(question) ? "creative portfolio" : "";
