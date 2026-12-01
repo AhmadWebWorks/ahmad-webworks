@@ -190,7 +190,7 @@
         /\b(website|websites|site|company|business|store|online shop)\b/.test(q);
       const hasScope = /\b\d+\s*(page|pages)\b|\b(home|projects|services|team|about|contact)\b/.test(q);
       if (hasProjectRequest || hasScope) {
-        return result("Yes, Ahmad WebWorks can discuss your website project. We don't publish a fixed starting price or package rate; the quote depends on the agreed pages, features and content. To request a quote, use our project inquiry page: " + contactUrl + " or use this direct link: " + whatsappUrl, "pricing", 1, [...ids, ...(contactRecord?.id ? [contactRecord.id] : [])]);
+        return result("Yes, Ahmad WebWorks can discuss your website project. We don't publish a fixed starting price or package rate; the quote depends on the agreed pages, features and content. To request a quote, use our project inquiry page: " + contactUrl + " or WhatsApp: " + whatsappUrl + " or email: " + emailUrl, "pricing", 1, [...ids, ...(contactRecord?.id ? [contactRecord.id] : [])]);
       }
       if (/\b(sufficient|enough|afford|budget|dollars?|usd|pkr|rupees?)\b/.test(q) || /(?:^|\s)(?:rs\.?|₨|\$)\s?\d/.test(q)) {
         return result("We don't publish a standard starting price, so I can't confirm whether that budget is sufficient. Costs depend on the pages, features and content. Share your requirements through our project inquiry page: " + contactUrl + " or WhatsApp: " + whatsappUrl + " or email: " + emailUrl, "pricing", 1, [...ids, ...(contactRecord?.id ? [contactRecord.id] : [])]);
