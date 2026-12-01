@@ -47,7 +47,8 @@
     const q = normalize(question);
     if (/\b(hire|hiring|recruit|recruiting|vacanc|job opening|career|employment|internship|team member)\b/.test(q))
       return { name:"recruitment", category:"policy", score:10 };
-    if (/\\b(cricket|football|soccer|weather|politics|recipe|homework|exam|movie|anime|game score|stock price|election)\\b/.test(q) ||\n        /\\bwhether\\s+(?:a\\s+)?(?:project|development)\\b/.test(q))
+    if (/\b(cricket|football|soccer|weather|politics|recipe|homework|exam|movie|anime|game score|stock price|election)\b/.test(q) ||
+        /\bwhether\s+(?:a\s+)?(?:project|development)\b/.test(q))
       return { name:"off_topic", category:null, score:10 };
 
     // Project-start questions must be classified before the generic "project" portfolio signal.
