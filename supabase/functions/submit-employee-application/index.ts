@@ -5,7 +5,7 @@ const SECRET_KEYS = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}");
 const SERVICE_KEY =
   Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? SECRET_KEYS.default;
 
-const SITE_ORIGIN = "https://ahmadwebworks.github.io";
+const SITE_ORIGIN = "https://ahmadwebworks.dev";
 
 if (!PROJECT_URL || !SERVICE_KEY) {
   throw new Error("Supabase server credentials are not available.");
