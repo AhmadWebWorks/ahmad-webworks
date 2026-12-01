@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://ahmadwebworks.github.io/ahmad-webworks/sitemap.xml
+Sitemap: https://ahmadwebworks.dev/sitemap.xml
