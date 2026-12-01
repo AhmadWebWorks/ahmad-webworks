@@ -157,3 +157,32 @@ test("other explicit portfolio questions still show the live portfolio",()=>{
   assert.equal(out.intent,"portfolio");
   assert.match(out.answer,/Dua Boutique/);
 });
+
+
+test("off-topic weather questions do not match stray portfolio or services keywords",()=>{
+  for (const question of ["Today's weather project","I'm a weather development"]) {
+    const out=engine.answerQuestion({question,knowledge});
+    assert.equal(out.intent,"off_topic",question);
+    assert.match(out.answer,/outside my role at Ahmad WebWorks/i);
+    assert.match(out.answer,/project inquiries/i);
+  }
+});
+test("obvious whether typos beside generic keywords are redirected instead of misclassified",()=>{
+  for (const question of ["Today's whether Project","I'm a whether Development"]) {
+    const out=engine.answerQuestion({question,knowledge});
+    assert.equal(out.intent,"off_topic",question);
+    assert.match(out.answer,/outside my role at Ahmad WebWorks/i);
+  }
+});
+test("a lone generic project or development keyword does not trigger portfolio or services",()=>{
+  for (const question of ["Today's project","I'm a development"]) {
+    const out=engine.answerQuestion({question,knowledge});
+    assert.equal(out.intent,"fallback",question);
+    assert.match(out.answer,/I don't have verified information/i);
+  }
+});
+test("fixed-package pricing answer includes a direct email action alongside WhatsApp",()=>{
+  const out=engine.answerQuestion({question:"Do you have fixed packages?",knowledge});
+  assert.match(out.answer,/wa.me\/923704513823/);
+  assert.match(out.answer,/mailto:ahmadhassankhan79@gmail.com/);
+});
