@@ -120,7 +120,7 @@ test("does not accept a direct founder identity claim",()=>{
 test("routes detailed website requests to the project inquiry page without inventing a price",()=>{
   const out=engine.answerQuestion({question:"I want a six pages business website including Home, Projects, Services, Team, About and Contact us. What would be the price",knowledge:[
     {id:"price",category:"pricing",title:"Pricing policy",content:"Ahmad WebWorks does not offer fixed packages.",keywords:["pricing","packages"],priority:100,status:"approved",is_public:true},
-    {id:"contact",category:"contact",title:"Contact Ahmad WebWorks",content:"WhatsApp https://wa.me/923704513823. Contact page https://ahmadwebworks.github.io/ahmad-webworks/contact.html.",keywords:["WhatsApp","contact page"],priority:100,status:"approved",is_public:true}
+    {id:"contact",category:"contact",title:"Contact Ahmad WebWorks",content:"WhatsApp https://wa.me/923704513823. Contact page https://ahmadwebworks.dev/contact.html.",keywords:["WhatsApp","contact page"],priority:100,status:"approved",is_public:true}
   ]});
   assert.match(out.answer,/don't publish a fixed starting price/i);
   assert.match(out.answer,/contact\.html/);
@@ -130,7 +130,7 @@ test("routes detailed website requests to the project inquiry page without inven
 test("generic price questions explain there is no published starting price and route to contact",()=>{
   const out=engine.answerQuestion({question:"How much do you charge?",knowledge:[
     {id:"price",category:"pricing",title:"Pricing policy",content:"Ahmad WebWorks does not offer fixed packages.",keywords:["pricing","packages"],priority:100,status:"approved",is_public:true},
-    {id:"contact",category:"contact",title:"Contact Ahmad WebWorks",content:"Contact page https://ahmadwebworks.github.io/ahmad-webworks/contact.html.",keywords:["contact page"],priority:100,status:"approved",is_public:true}
+    {id:"contact",category:"contact",title:"Contact Ahmad WebWorks",content:"Contact page https://ahmadwebworks.dev/contact.html.",keywords:["contact page"],priority:100,status:"approved",is_public:true}
   ]});
   assert.match(out.answer,/doesn't offer fixed packages or publish a standard starting price/i);
   assert.match(out.answer,/contact\.html/);
