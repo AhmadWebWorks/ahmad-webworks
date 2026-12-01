@@ -50,6 +50,10 @@
     if (/\b(cricket|football|soccer|weather|politics|recipe|homework|exam|movie|anime|game score|stock price|election)\b/.test(q))
       return { name:"off_topic", category:null, score:10 };
 
+    // Project-start questions must be classified before the generic "project" portfolio signal.
+    if (/\b(how does (a|the|my|our) project start|how do i start a project|how can i start a project|how to start a project|start a project|project start|project process|how does your process work|what is your process|your workflow)\b/.test(q))
+      return { name:"process", category:"process", score:10 };
+
     // Budget and price questions take priority over generic words such as "website" or "business".
     if (/\b(how much|how many dollars|price|pricing|cost|charge|budget|quote|quotation|estimate|packages?|rate|afford|sufficient|enough|dollars?|usd|pkr|rupees?|cheap|expensive)\b/.test(q) ||
         /(?:^|\s)(?:rs\.?|₨|\$)\s?\d/.test(q) || /\b\d+(?:\.\d+)?\s?(?:usd|dollars?|pkr|rupees?)\b/.test(q))
@@ -184,7 +188,7 @@
         /\b(website|websites|site|company|business|store|online shop)\b/.test(q);
       const hasScope = /\b\d+\s*(page|pages)\b|\b(home|projects|services|team|about|contact)\b/.test(q);
       if (hasProjectRequest || hasScope) {
-        return result("Yes, Ahmad WebWorks can discuss your website project. We don't publish a fixed starting price or package rate; the quote depends on the agreed pages, features and content. To request a quote, use our project inquiry page: " + contactUrl + " or WhatsApp: " + whatsappUrl, "pricing", 1, [...ids, ...(contactRecord?.id ? [contactRecord.id] : [])]);
+        return result("Yes, Ahmad WebWorks can discuss your website project. We don't publish a fixed starting price or package rate; the quote depends on the agreed pages, features and content. To request a quote, use our project inquiry page: " + contactUrl + " or use this direct link: " + whatsappUrl, "pricing", 1, [...ids, ...(contactRecord?.id ? [contactRecord.id] : [])]);
       }
       if (/\b(sufficient|enough|afford|budget|dollars?|usd|pkr|rupees?)\b/.test(q) || /(?:^|\s)(?:rs\.?|₨|\$)\s?\d/.test(q)) {
         return result("We don't publish a standard starting price, so I can't confirm whether that budget is sufficient. Costs depend on the pages, features and content. Share your requirements through our project inquiry page: " + contactUrl, "pricing", 1, [...ids, ...(contactRecord?.id ? [contactRecord.id] : [])]);
@@ -203,6 +207,10 @@
       const record = knowledge.find(r => r && r.category === "service" && r.status === "approved" && r.is_public !== false &&
         /existing website/i.test((r.title || "") + " " + (r.content || "")));
       return result(record ? cleanSentence(record.content, 260) : "Yes. We can review your existing website and discuss improvements to its layout, content, navigation or features.", "services", 1, record?.id ? [record.id] : []);
+    }
+
+    if (intent?.name === "process") {
+      return result("Every project follows four steps: Discover — we understand your goals and requirements; Plan — we agree on the scope, pages, content and direction; Build — we design and develop the website; Deliver — we review, refine and hand over the finished website.", "process", 1, []);
     }
 
     if (intent?.name === "services") {
