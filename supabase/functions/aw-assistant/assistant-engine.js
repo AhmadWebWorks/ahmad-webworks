@@ -184,7 +184,8 @@
       const contactRecord = knowledge.find(r => r && r.category === "contact" && r.status === "approved" && r.is_public !== false &&
         /wa\.me\/|contact page/i.test(r.content || ""));
       const contactUrl = "https://ahmadwebworks.dev/contact.html";
-      const whatsappUrl = "https://wa.me/923704513823";\n      const emailUrl = "mailto:ahmadhassankhan79@gmail.com";
+      const whatsappUrl = "https://wa.me/923704513823";
+      const emailUrl = "mailto:ahmadhassankhan79@gmail.com";
       const hasProjectRequest = /\b(i need|i want|we need|we want|looking for|require|build|create|develop|make)\b/.test(q) &&
         /\b(website|websites|site|company|business|store|online shop)\b/.test(q);
       const hasScope = /\b\d+\s*(page|pages)\b|\b(home|projects|services|team|about|contact)\b/.test(q);
