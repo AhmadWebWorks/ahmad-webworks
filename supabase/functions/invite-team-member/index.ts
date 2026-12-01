@@ -21,10 +21,10 @@ const PUBLIC_KEY =
   Deno.env.get("SUPABASE_ANON_KEY") ??
   "sb_publishable_egeeneg2jGd6y2yotB_Bdw_FR2XMVJB";
 
-const SITE_ORIGIN = "https://ahmadwebworks.github.io";
+const SITE_ORIGIN = "https://ahmadwebworks.dev";
 const PREVIEW_ORIGIN = "https://rawcdn.githack.com";
 const ALLOWED_ORIGINS = new Set([SITE_ORIGIN, PREVIEW_ORIGIN]);
-const PORTAL_URL = "https://ahmadwebworks.github.io/ahmad-webworks/portal.html?flow=invite";
+const PORTAL_URL = "https://ahmadwebworks.dev/portal.html?flow=invite";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": SITE_ORIGIN,
