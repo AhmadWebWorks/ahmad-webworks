@@ -1,27 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Ahmad WebWorks">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Ahmad WebWorks AW monogram">
   <defs>
-    <linearGradient id="sovereign" x1="10" y1="12" x2="68" y2="68" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#6D8CFF"/>
-      <stop offset=".52" stop-color="#8274FF"/>
-      <stop offset="1" stop-color="#B18AFF"/>
-    </linearGradient>
-    <linearGradient id="white" x1="39" y1="23" x2="72" y2="59" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#C9D4F5"/>
+    <linearGradient id="a-gradient" x1="13" y1="18" x2="43" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6B7CFF"/>
+      <stop offset="1" stop-color="#7D8BFF"/>
     </linearGradient>
   </defs>
+  <rect width="80" height="80" rx="21" fill="#0B0D17"/>
 
-  <rect width="80" height="80" rx="21" fill="#080B16"/>
-  <rect x="1" y="1" width="78" height="78" rx="20" fill="none" stroke="#28314B" stroke-width="1.2"/>
+  <!-- The A's right leg is also the W's first descending stroke. -->
+  <path d="M13 60 L32.5 18 L47 60"
+        fill="none" stroke="url(#a-gradient)" stroke-width="7.5"
+        stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M21 43 H40"
+        fill="none" stroke="url(#a-gradient)" stroke-width="6.5"
+        stroke-linecap="square"/>
 
-  <!-- The A's right stroke flows directly into the opening valley of the W. -->
-  <path d="M11 57 L29.5 17.5 Q31 14.5 32.5 17.5 L46.5 57"
-        fill="none" stroke="url(#sovereign)" stroke-width="7.2"
-        stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M19.5 40.5 H38.5"
-        fill="none" stroke="url(#sovereign)" stroke-width="6.2"
-        stroke-linecap="round"/>
-  <path d="M43.5 29 L51.5 57 L61 32 L70 57 L76 38"
-        fill="none" stroke="url(#white)" stroke-width="7.2"
-        stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- W continues from the shared diagonal with a crisp white separation. -->
+  <path d="M47 60 L56.5 34 L66 60 L76 25"
+        fill="none" stroke="#FFFFFF" stroke-width="7.5"
+        stroke-linecap="square" stroke-linejoin="miter"/>
 </svg>
