@@ -7,16 +7,19 @@
   </defs>
   <rect width="80" height="80" rx="21" fill="#0B0D17"/>
 
-  <!-- The A's right leg is also the W's first descending stroke. -->
-  <path d="M13 60 L32.5 18 L47 60"
-        fill="none" stroke="url(#a-gradient)" stroke-width="7.5"
-        stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="M21 43 H40"
-        fill="none" stroke="url(#a-gradient)" stroke-width="6.5"
-        stroke-linecap="square"/>
+  <!-- Centered and reduced to preserve clear padding on every side. -->
+  <g transform="translate(5.29 9.58) scale(0.78)">
+    <!-- A's right leg meets the W at one exact shared endpoint. -->
+    <path d="M13 60 L32.5 18 L47 60"
+          fill="none" stroke="url(#a-gradient)" stroke-width="7.5"
+          stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M21 43 H40"
+          fill="none" stroke="url(#a-gradient)" stroke-width="6.5"
+          stroke-linecap="square"/>
 
-  <!-- W continues from the shared diagonal with a crisp white separation. -->
-  <path d="M47 60 L56.5 34 L66 60 L76 25"
-        fill="none" stroke="#FFFFFF" stroke-width="7.5"
-        stroke-linecap="square" stroke-linejoin="miter"/>
+    <!-- Drawn last so white cleanly covers the A/W junction with no color sliver. -->
+    <path d="M47 60 L56.5 34 L66 60 L76 25"
+          fill="none" stroke="#FFFFFF" stroke-width="7.5"
+          stroke-linecap="square" stroke-linejoin="miter"/>
+  </g>
 </svg>
