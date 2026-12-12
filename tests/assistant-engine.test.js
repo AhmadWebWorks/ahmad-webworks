@@ -186,3 +186,34 @@ test("fixed-package pricing answer includes a direct email action alongside What
   assert.match(out.answer,/wa.me\/923704513823/);
   assert.match(out.answer,/mailto:ahmadhassankhan79@gmail.com/);
 });
+
+
+test("Merivo questions retrieve Merivo public product knowledge, not AW portfolio answers",()=>{
+  const merivoKnowledge=[
+    {id:"merivo-modules",source_id:"merivo-product",category:"capability",title:"Merivo product modules and features",content:"Merivo modules include Overview, Products, Inventory, Orders, Customers, Analytics and Settings.",keywords:["Merivo","modules","products","inventory","orders","customers","analytics","settings"],priority:100,status:"approved",is_public:true,metadata:{site:"merivo"}},
+    {id:"dua",source_id:"aw-portfolio",category:"portfolio",title:"Dua Boutique live project",content:"Dua Boutique is a live storefront project.",keywords:["Dua Boutique","project"],priority:100,status:"approved",is_public:true,metadata:{site:"ahmadwebworks"}}
+  ];
+  const out=engine.answerQuestion({question:"What modules does Merivo have?",knowledge:merivoKnowledge});
+  assert.match(out.answer,/Overview, Products, Inventory, Orders, Customers, Analytics and Settings/i);
+  assert.ok(out.matchedKnowledgeIds.includes("merivo-modules"));
+  assert.doesNotMatch(out.answer,/Dua Boutique/);
+});
+
+test("Merivo pricing answers use published information and do not invent prices",()=>{
+  const merivoKnowledge=[
+    {id:"merivo-pricing",source_id:"merivo",category:"pricing",title:"Does Merivo publish pricing?",content:"The current public Merivo marketing website does not publish exact subscription prices or a complete public plan comparison. Contact the Merivo team for current plan availability, limits and pricing.",keywords:["Merivo","pricing","free plan","premium plan","subscription","tiers","limits","billing"],priority:90,status:"approved",is_public:true,metadata:{site:"merivo"}}
+  ];
+  const out=engine.answerQuestion({question:"Does Merivo have fixed pricing?",knowledge:merivoKnowledge});
+  assert.match(out.answer,/does not publish exact subscription prices/i);
+  assert.doesNotMatch(out.answer,/\$\d+|Rs\.?\s*\d+/);
+});
+
+test("public knowledge answers can include multiple relevant records",()=>{
+  const records=[
+    {id:"one",source_id:"one",category:"policy",title:"Security",content:"Ahmad WebWorks uses access controls and security practices to protect information. Public forms explain how information is handled.",keywords:["security","access controls","information"],priority:90,status:"approved",is_public:true},
+    {id:"two",source_id:"two",category:"policy",title:"Privacy",content:"Personal information is used to respond to enquiries and provide requested services. Visitors can contact the studio about their information.",keywords:["privacy","personal information","enquiries"],priority:85,status:"approved",is_public:true}
+  ];
+  const out=engine.answerQuestion({question:"How do you protect my information and privacy?",knowledge:records});
+  assert.ok(out.matchedKnowledgeIds.length >= 1);
+  assert.match(out.answer,/information/i);
+});
