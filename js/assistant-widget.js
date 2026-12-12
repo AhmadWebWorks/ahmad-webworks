@@ -76,27 +76,58 @@
   };
   window.addEventListener("pageshow", resetAssistantPosition);
 
-  const clampPosition = (x, y) => ({
-    x: Math.max(8, Math.min(x, window.innerWidth - Math.min(launcher.offsetWidth || 58, window.innerWidth - 16) - 8)),
-    y: Math.max(8, Math.min(y, window.innerHeight - (launcher.offsetHeight || 58) - 8))
+  const launcherSize = () => ({
+    width: launcher.offsetWidth || 58,
+    height: launcher.offsetHeight || 58
   });
-  const applyPosition = (x, y) => {
-    const point = clampPosition(x, y);
-    root.style.left = point.x + "px";
-    root.style.top = point.y + "px";
+  const clampY = (y) => {
+    const { height } = launcherSize();
+    return Math.max(8, Math.min(y, window.innerHeight - height - 8));
+  };
+  const dockToNearestSide = (y) => {
+    const { width } = launcherSize();
+    const leftX = 8;
+    const rightX = Math.max(8, window.innerWidth - width - 8);
+    const currentX = parseFloat(root.style.left);
+    const useLeft = Number.isFinite(currentX)
+      ? currentX + width / 2 < window.innerWidth / 2
+      : root.classList.contains("is-left-edge");
+    const x = useLeft ? leftX : rightX;
+    root.style.left = x + "px";
+    root.style.top = clampY(y) + "px";
     root.style.right = "auto";
     root.style.bottom = "auto";
-    root.classList.toggle("is-left-edge", point.x < 390);
-    root.classList.toggle("is-near-top", point.y < window.innerHeight / 2);
+    root.classList.toggle("is-left-edge", useLeft);
+    root.classList.remove("is-near-top");
+  };
+  const applyPosition = (y) => {
+    const { width } = launcherSize();
+    const currentX = parseFloat(root.style.left);
+    const useLeft = Number.isFinite(currentX)
+      ? currentX + width / 2 < window.innerWidth / 2
+      : root.classList.contains("is-left-edge");
+    const x = useLeft ? 8 : Math.max(8, window.innerWidth - width - 8);
+    root.style.left = x + "px";
+    root.style.top = clampY(y) + "px";
+    root.style.right = "auto";
+    root.style.bottom = "auto";
+    root.classList.toggle("is-left-edge", useLeft);
+    root.classList.remove("is-near-top");
   };
 
   let dragState = null;
   let suppressLauncherClick = false;
   launcher.addEventListener("pointerdown", (event) => {
     if (event.button !== 0 || event.target.closest("a")) return;
-    const rect = root.getBoundingClientRect();
-    dragState = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY,
-      originX: rect.left, originY: rect.top, moved: false };
+    const rect = launcher.getBoundingClientRect();
+    dragState = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      originX: rect.left,
+      originY: rect.top,
+      moved: false
+    };
     launcher.setPointerCapture?.(event.pointerId);
   });
   launcher.addEventListener("pointermove", (event) => {
@@ -106,11 +137,17 @@
     if (!dragState.moved && Math.hypot(dx, dy) < 6) return;
     dragState.moved = true;
     event.preventDefault();
-    applyPosition(dragState.originX + dx, dragState.originY + dy);
+    applyPosition(dragState.originY + dy);
   });
   const finishDrag = (event) => {
     if (!dragState || dragState.pointerId !== event.pointerId) return;
-    suppressLauncherClick = dragState.moved;
+    const moved = dragState.moved;
+    const finalY = dragState.originY + (event.clientY - dragState.startY);
+    if (moved) {
+      applyPosition(finalY);
+      dockToNearestSide(finalY);
+    }
+    suppressLauncherClick = moved;
     dragState = null;
   };
   launcher.addEventListener("pointerup", finishDrag);
@@ -124,7 +161,7 @@
   }, true);
   window.addEventListener("resize", () => {
     if (root.style.left && root.style.top) {
-      applyPosition(parseFloat(root.style.left), parseFloat(root.style.top));
+      dockToNearestSide(parseFloat(root.style.top));
     }
   });
 
