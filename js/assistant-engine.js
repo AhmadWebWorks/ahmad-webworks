@@ -188,75 +188,20 @@
       searchQuestion = question + " " + previousQuestion;
     }
 
-    if (intent?.name === "recruitment")
-      return result("I don't have verified information about current jobs or team openings at Ahmad WebWorks. Please contact us directly for updates.", "recruitment", 1, []);
+    if (intent?.name === "recruitment") {
+      const joinPage = knowledge.find(r => r && r.status === "approved" && r.is_public !== false &&
+        /join our team|join-team/i.test((r.title || "") + " " + (r.content || "")));
+      return result("Our public website has a Join Our Team page where interested people can share their professional details and portfolio. It does not list specific current vacancies. See https://ahmadwebworks.dev/join-team.html.",
+        "recruitment", 1, joinPage?.id ? [joinPage.id] : []);
+    }
     if (intent?.name === "off_topic")
       return result("That's outside my role at Ahmad WebWorks. I can help with our website services, portfolio, pricing or project inquiries.", "off_topic", 1, []);
-
-    // Pricing answers are intentionally explicit: never let a portfolio concept win a budget question.
-    if (!merivoQuery && intent?.name === "pricing") {
-      const priceRecord = knowledge.find(r => r && r.category === "pricing" && r.status === "approved" && r.is_public !== false &&
-        /fixed packages|quoted after|requirements are understood/i.test(r.content || ""));
-      const ids = priceRecord?.id ? [priceRecord.id] : [];
-      const contactRecord = knowledge.find(r => r && r.category === "contact" && r.status === "approved" && r.is_public !== false &&
-        /wa\.me\/|contact page/i.test(r.content || ""));
-      const contactUrl = "https://ahmadwebworks.dev/contact.html";
-      const whatsappUrl = "https://wa.me/923704513823";
-      const emailUrl = "mailto:ahmadhassankhan79@gmail.com";
-      const hasProjectRequest = /\b(i need|i want|we need|we want|looking for|require|build|create|develop|make)\b/.test(q) &&
-        /\b(website|websites|site|company|business|store|online shop)\b/.test(q);
-      const hasScope = /\b\d+\s*(page|pages)\b|\b(home|projects|services|team|about|contact)\b/.test(q);
-      if (hasProjectRequest || hasScope) {
-        return result("Yes, Ahmad WebWorks can discuss your website project. We don't publish a fixed starting price or package rate; the quote depends on the agreed pages, features and content. To request a quote, use our project inquiry page: " + contactUrl + " or WhatsApp: " + whatsappUrl + " or email: " + emailUrl, "pricing", 1, [...ids, ...(contactRecord?.id ? [contactRecord.id] : [])]);
-      }
-      if (/\b(sufficient|enough|afford|budget|dollars?|usd|pkr|rupees?)\b/.test(q) || /(?:^|\s)(?:rs\.?|₨|\$)\s?\d/.test(q)) {
-        return result("We don't publish a standard starting price, so I can't confirm whether that budget is sufficient. Costs depend on the pages, features and content. Share your requirements through our project inquiry page: " + contactUrl + " or WhatsApp: " + whatsappUrl + " or email: " + emailUrl, "pricing", 1, [...ids, ...(contactRecord?.id ? [contactRecord.id] : [])]);
-      }
-      return result("Ahmad WebWorks doesn't offer fixed packages or publish a standard starting price. Each quote depends on the pages, features and content. For a project quote, contact us here: " + contactUrl + " or WhatsApp: " + whatsappUrl + " or email: " + emailUrl, "pricing", 1, [...ids, ...(contactRecord?.id ? [contactRecord.id] : [])]);
-    }
-
-    if (!merivoQuery && intent?.name === "timeline") {
-      const timeRecord = knowledge.find(r => r && r.category === "pricing" && r.status === "approved" && r.is_public !== false &&
-        /timeline|estimate/i.test((r.title || "") + " " + (r.content || "")));
-      if (!timeRecord) return result("The timeline is agreed after we understand the website's pages, content and features. I don't have a verified standard delivery time to quote.", "timeline", 0.9, []);
-      return result("The timeline is agreed after we understand your pages, content and features. I do not have a verified standard delivery time to quote.", "timeline", 0.95, timeRecord.id ? [timeRecord.id] : []);
-    }
-
-    if (!merivoQuery && intent?.name === "existing_site") {
-      const record = knowledge.find(r => r && r.category === "service" && r.status === "approved" && r.is_public !== false &&
-        /existing website/i.test((r.title || "") + " " + (r.content || "")));
-      return result(record ? cleanSentence(record.content, 260) : "Yes. We can review your existing website and discuss improvements to its layout, content, navigation or features.", "services", 1, record?.id ? [record.id] : []);
-    }
-
-    if (!merivoQuery && intent?.name === "process") {
-      return result("Every project follows four steps: Discover — we understand your goals and requirements; Plan — we agree on the scope, pages, content and direction; Build — we design and develop the website; Deliver — we review, refine and hand over the finished website.", "process", 1, []);
-    }
-
-    if (!merivoQuery && intent?.name === "services") {
-      return result("We offer website design, web development, mobile-responsive design and improvements to existing websites.", "services", 1,
-        knowledge.filter(r => r && r.category === "service" && r.status === "approved" && r.is_public !== false).map(r => r.id).filter(Boolean));
-    }
 
     // Do not retrieve knowledge from one or two generic keywords without a clear intent.
     const queryTokens = tokens(q);
     const genericSignals = new Set(["project","projects","development","service","services","website","websites","site","work"]);
     if (!merivoQuery && !intent && queryTokens.length <= 2 && queryTokens.some(word => genericSignals.has(word))) {
       return result("I don't have verified information about that yet. I can help with Ahmad WebWorks services, projects, pricing or project inquiries.", "fallback", 0, []);
-    }
-
-    if (!merivoQuery && intent?.name === "portfolio") {
-      const conceptName = /business dashboard/i.test(question) ? "business dashboard" :
-        /creative portfolio/i.test(question) ? "creative portfolio" : "";
-      if (conceptName) {
-        const concept = knowledge.find(r => r && r.category === "portfolio" && r.status === "approved" && r.is_public !== false &&
-          (r.title || "").toLowerCase().includes(conceptName));
-        if (concept) return result(cleanSentence(concept.content, 260), "portfolio", 0.98, concept.id ? [concept.id] : []);
-      }
-      const dua = knowledge.find(r => r && r.category === "portfolio" && r.status === "approved" && r.is_public !== false &&
-        /dua boutique/i.test((r.title || "") + " " + (r.content || "")));
-      if (dua) {
-        return result("Yes — Dua Boutique is a live storefront project with product sections, a shopping cart, checkout, Cash on Delivery and WhatsApp ordering. View it: https://ahmadwebworks.github.io/dua-boutique/", "portfolio", 1, dua.id ? [dua.id] : []);
-      }
     }
 
     const candidates = knowledge
@@ -266,10 +211,15 @@
       .filter(item => item.score >= 0)
       .sort((a,b) => b.score - a.score);
 
-    if (!candidates.length || candidates[0].score < 4.5)
+    if (!candidates.length || candidates[0].score < 4.5) {
+      if (intent?.name === "pricing")
+        return result("I don't have a verified published price for that request. Ahmad WebWorks quotes depend on the agreed pages, features and content; Merivo's public website does not publish exact subscription prices.", "pricing", 0, []);
+      if (intent?.name === "timeline")
+        return result("I don't have a standard delivery time to quote. The timeline is agreed after the pages, content and features are understood.", "timeline", 0, []);
       return result(merivoQuery
         ? "I don't have verified public information about that Merivo detail yet. I can help with its published modules, capabilities, demo status and contact information."
         : "I don't have verified information about that yet. I can help with Ahmad WebWorks services, projects, pricing or project inquiries.", "fallback", 0, []);
+    }
 
     const best = candidates[0], second = candidates[1];
     const margin = second ? best.score - second.score : best.score;
