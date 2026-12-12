@@ -277,7 +277,7 @@
       selected.push(candidate);
     }
     const parts = selected.map((item, index) => cleanSentence(item.record.content, index === 0 ? 650 : 360));
-    const answer = parts.join("\\n\\n");
+    const answer = parts.join("\n\n");
     const ids = selected.map(item => item.record.id).filter(Boolean);
     return result(answer, intent ? intent.name : best.record.category,
       Math.max(0.55, Math.min(0.98, best.score / 12)), ids);
