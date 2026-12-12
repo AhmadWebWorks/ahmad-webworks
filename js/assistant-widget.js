@@ -80,34 +80,33 @@
     width: launcher.offsetWidth || 58,
     height: launcher.offsetHeight || 58
   });
+  const clampX = (x) => {
+    const { width } = launcherSize();
+    return Math.max(8, Math.min(x, window.innerWidth - width - 8));
+  };
   const clampY = (y) => {
     const { height } = launcherSize();
     return Math.max(8, Math.min(y, window.innerHeight - height - 8));
   };
-  const dockToNearestSide = (y) => {
+
+  // While dragging, follow the pointer freely in both axes. Dock only on release.
+  const moveLauncherFreely = (x, y) => {
     const { width } = launcherSize();
-    const leftX = 8;
-    const rightX = Math.max(8, window.innerWidth - width - 8);
-    const currentX = parseFloat(root.style.left);
-    const useLeft = Number.isFinite(currentX)
-      ? currentX + width / 2 < window.innerWidth / 2
-      : root.classList.contains("is-left-edge");
-    const x = useLeft ? leftX : rightX;
-    root.style.left = x + "px";
+    const safeX = clampX(x);
+    root.style.left = safeX + "px";
     root.style.top = clampY(y) + "px";
     root.style.right = "auto";
     root.style.bottom = "auto";
-    root.classList.toggle("is-left-edge", useLeft);
+    root.classList.toggle("is-left-edge", safeX + width / 2 < window.innerWidth / 2);
     root.classList.remove("is-near-top");
   };
-  const applyPosition = (y) => {
+  const dockToNearestSide = (x, y) => {
     const { width } = launcherSize();
-    const currentX = parseFloat(root.style.left);
-    const useLeft = Number.isFinite(currentX)
-      ? currentX + width / 2 < window.innerWidth / 2
-      : root.classList.contains("is-left-edge");
-    const x = useLeft ? 8 : Math.max(8, window.innerWidth - width - 8);
-    root.style.left = x + "px";
+    const leftX = 8;
+    const rightX = Math.max(8, window.innerWidth - width - 8);
+    const useLeft = x + width / 2 < window.innerWidth / 2;
+    const dockX = useLeft ? leftX : rightX;
+    root.style.left = dockX + "px";
     root.style.top = clampY(y) + "px";
     root.style.right = "auto";
     root.style.bottom = "auto";
@@ -137,15 +136,15 @@
     if (!dragState.moved && Math.hypot(dx, dy) < 6) return;
     dragState.moved = true;
     event.preventDefault();
-    applyPosition(dragState.originY + dy);
+    moveLauncherFreely(dragState.originX + dx, dragState.originY + dy);
   });
   const finishDrag = (event) => {
     if (!dragState || dragState.pointerId !== event.pointerId) return;
     const moved = dragState.moved;
+    const finalX = dragState.originX + (event.clientX - dragState.startX);
     const finalY = dragState.originY + (event.clientY - dragState.startY);
     if (moved) {
-      applyPosition(finalY);
-      dockToNearestSide(finalY);
+      dockToNearestSide(clampX(finalX), finalY);
     }
     suppressLauncherClick = moved;
     dragState = null;
@@ -161,7 +160,7 @@
   }, true);
   window.addEventListener("resize", () => {
     if (root.style.left && root.style.top) {
-      dockToNearestSide(parseFloat(root.style.top));
+      dockToNearestSide(parseFloat(root.style.left), parseFloat(root.style.top));
     }
   });
 
