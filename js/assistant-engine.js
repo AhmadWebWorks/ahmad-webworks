@@ -152,7 +152,8 @@
   }
 
   function result(answer, intent, confidence, ids) {
-    return { answer, intent, confidence:Number(confidence.toFixed(3)), matchedKnowledgeIds:ids, grounded:true };
+    const publicAnswer = String(answer || "").replace(/\b(Supabase|Brevo)\b/gi, "our service providers").replace(/\s{2,}/g, " ").trim();
+    return { answer:publicAnswer, intent, confidence:Number(confidence.toFixed(3)), matchedKnowledgeIds:ids, grounded:true };
   }
 
   function answerQuestion(options) {
