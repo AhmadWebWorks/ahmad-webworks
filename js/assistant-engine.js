@@ -20,6 +20,7 @@
     { name:"pricing", category:"pricing", terms:["price","pricing","cost","charges","budget","quote","quotation","estimate","packages","rate","how much","afford","sufficient","enough","dollar","usd","pkr","rupees","cheap","expensive"] },
     { name:"services", category:"service", terms:["service","services","website design","web design","web development","website development","responsive","mobile friendly","redesign","website improvement","fix website"] },
     { name:"portfolio", category:"portfolio", terms:["portfolio","projects","work samples","examples","case study","dua boutique","online store","ecommerce","business dashboard","creative portfolio"] },
+    { name:"account", category:"process", terms:["sign up","signup","create account","create workspace","sign in","login","log in","email verification","verify email","confirm email","forgot password","reset password","invitation","accept invitation","workspace access"] },
     { name:"contact", category:"contact", terms:["contact","email","whatsapp","phone","reach you","get in touch","social media","facebook"] },
     { name:"process", category:"process", terms:["start a project","get started","begin","process","workflow","steps","project inquiry","project brief","scope","deliverables"] },
     { name:"timeline", category:"pricing", terms:["timeline","how long","duration","deadline","delivery time","when finish","turnaround"] },
