@@ -169,9 +169,11 @@
 
     const previousQuestion = getPreviousUserQuestion(history);
     const followUpCue = /^(and|also|what about|how about|what does it do|how does it work|what can it do|tell me more|more about it|more details|can you explain)\b/.test(q);
-    const merivoQuery = /\bmerivo\b/i.test(question) || (followUpCue && /\bmerivo\b/i.test(previousQuestion));
+    let merivoQuery = /\bmerivo\b/i.test(question) || (followUpCue && /\bmerivo\b/i.test(previousQuestion));
     const bothBrandQuery = /\bahmad webworks\b/i.test(question) && /\bmerivo\b/i.test(question);
     let intent = detectIntent(question);
+    // Account and login questions belong to Merivo unless the visitor explicitly asks about Ahmad WebWorks.
+    if (!merivoQuery && intent?.name === "account" && !/\bahmad webworks\b/i.test(question)) merivoQuery = true;
     // Merivo has its own public knowledge domain; do not route its questions into AW canned replies.
     if (merivoQuery) intent = null;
     const brandOverviewQuestion = /^(what is|tell me about|describe|explain)?\s*(ahmad webworks|merivo)\??$/.test(q);
