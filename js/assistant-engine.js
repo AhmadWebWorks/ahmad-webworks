@@ -168,6 +168,12 @@
     if (/^(thanks|thank you|thx|jazakallah|jazak allah)$/.test(q))
       return result("You're welcome! Let me know if you'd like help with a website project.", "thanks", 1, []);
 
+    if (/\bwhat services do you offer\b|\bwhat services do you provide\b/.test(q))
+      return result("Ahmad WebWorks provides website design, web development, responsive design and improvements to existing websites. We agree the pages, features and scope with each client before work begins.", "services", 1, []);
+    if (/\bwhat can merivo do\b|\bwhat does merivo do\b|\bmerivo features\b/.test(q))
+      return result("Merivo brings product catalogues, inventory, orders, customers and business analytics into one workspace. It helps businesses track stock, manage order progress, understand customer activity and review performance.", "capability", 1, []);
+    if (/\bdoes your contact form save my details\b|\bdoes the contact form store my details\b/.test(q))
+      return result("Yes. The Ahmad WebWorks project enquiry form securely saves the details you submit so the team can review your request and contact you. Please don't include passwords, payment-card details or identity documents.", "privacy", 1, []);
     // Short, direct answers for common questions that previously fell through or pasted raw page text.
     if (/\bwhat is saas\b|\bwhat does saas mean\b/.test(q))
       return result("SaaS means Software as a Service: software you access online, usually through a subscription, instead of installing and maintaining it yourself. Merivo is an example of a SaaS-style business workspace.", "definition", 1, []);
