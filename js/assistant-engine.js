@@ -13,7 +13,7 @@
     "a","an","and","are","as","at","be","can","could","do","does","for","from",
     "get","give","how","i","in","is","it","me","my","of","on","or","please",
     "the","this","to","we","what","when","where","which","who","with","you",
-    "your","about","tell","there","would","will","have","has","had","did"
+    "your","about","tell","there","would","will","have","has","had","did","ahmad","webworks","merivo","use","uses","using","measure","measures"
   ]);
 
   const INTENTS = [
@@ -26,7 +26,7 @@
     { name:"location", category:"business", terms:["location","based","where are you","pakistan","overseas","international","remote","outside pakistan"] },
     { name:"founder", category:"business", terms:["founder","owner","who runs","who founded","ahmad hassan khan"] },
     { name:"trust", category:"policy", terms:["experience","reviews","testimonials","clients","results","established","agency"] },
-    { name:"privacy", category:"policy", terms:["privacy","save my details","store my data","contact form","data storage","personal information"] }
+    { name:"privacy", category:"policy", terms:["privacy","security","security policy","data protection","protect my information","save my details","store my data","contact form","data storage","personal information","data retention"] }
   ];
 
   function normalize(value) {
@@ -106,7 +106,7 @@
     if (title && q.includes(title)) score += 8;
     for (const keyword of keywords) {
       const key = normalize(keyword);
-      if (!key) continue;
+      if (!key || key === "ahmad webworks" || key === "ahmad" || key === "webworks" || key === "merivo") continue;
       if (q === key) score += 7;
       else if (q.includes(key)) score += key.includes(" ") ? 5 : 3;
       else if (tokens(key).some(word => qTokens.has(word))) score += 1.2;
@@ -164,6 +164,14 @@
     let intent = detectIntent(question);
     // Merivo has its own public knowledge domain; do not route its questions into AW canned replies.
     if (merivoQuery) intent = null;
+    const brandOverviewQuestion = /^(what is|tell me about|describe|explain)?\\s*(ahmad webworks|merivo)\\??$/.test(q);
+    if (brandOverviewQuestion) {
+      const isMerivo = /merivo/.test(q);
+      const record = knowledge.find(r => r && r.status === "approved" && r.is_public !== false &&
+        (isMerivo ? r.metadata?.site === "merivo" && (r.slug === "merivo-overview" || /what is merivo/i.test(r.title || "")) :
+          /what is ahmad webworks/i.test(r.title || "")));
+      if (record) return result(cleanSentence(record.content, 700), isMerivo ? "business" : "business", 1, record.id ? [record.id] : []);
+    }
     let searchQuestion = question;
     const previousQuestion = getPreviousUserQuestion(history);
     const identityClaim = /^(yes|yeah|yep|that's me|that is me|correct|exactly|no[, ]+i am|i am the founder|i'm the founder|i m the founder|i am ahmad|i'm ahmad|i m ahmad|i am ahmad hassan khan|i'm ahmad hassan khan|i m ahmad hassan khan)\b/.test(q) ||
