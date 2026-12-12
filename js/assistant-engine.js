@@ -175,6 +175,8 @@
     if (/\bdoes your contact form save my details\b|\bdoes the contact form store my details\b/.test(q))
       return result("Yes. The Ahmad WebWorks project enquiry form securely saves the details you submit so the team can review your request and contact you. Please don't include passwords, payment-card details or identity documents.", "privacy", 1, []);
     // Short, direct answers for common questions that previously fell through or pasted raw page text.
+    if (/^(what is|what s|whats|tell me about|describe)\\s+merivo\\??$/.test(q))
+      return result("Merivo is a business operations platform that brings products, inventory, orders, customers and performance insights into one workspace. It is a live web application with a public sample-data demo and account sign-up; the product is still in early development.", "business", 1, []);
     // Resolve common Merivo pricing questions explicitly; never let the Free record answer a Premium query.
     const previousQuestionForPlan = getPreviousUserQuestion(history);
     const merivoPlanContext = /\bmerivo\b/i.test(question) || /\bmerivo\b/i.test(previousQuestionForPlan);
