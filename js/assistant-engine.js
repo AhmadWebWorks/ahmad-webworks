@@ -171,7 +171,7 @@
     // Short, direct answers for common questions that previously fell through or pasted raw page text.
     if (/\bwhat is saas\b|\bwhat does saas mean\b/.test(q))
       return result("SaaS means Software as a Service: software you access online, usually through a subscription, instead of installing and maintaining it yourself. Merivo is an example of a SaaS-style business workspace.", "definition", 1, []);
-    if (/\b(security|secure|protect)\b/.test(q) && /\b(customer|client|information|data|details|privacy)\b/.test(q))
+    if (/\b(security|secure|protect)\b/.test(q) && /\b(customers?|clients?|information|data|details|privacy)\b/.test(q))
       return result("Ahmad WebWorks uses access controls and server-side processing to help protect information shared through its website. We limit use of enquiry details to responding to requests and maintaining necessary records; no online system can guarantee absolute security.", "privacy", 1, []);
     if (/\b(merivo|merive)\b/.test(q) && /\b(link|url|website|visit|open)\b/.test(q))
       return result("You can visit Merivo at https://merivo-pw21.vercel.app/ to explore the product, or create an account at https://merivo-pw21.vercel.app/get-started.", "contact", 1, []);
@@ -179,7 +179,7 @@
       return result("Merivo is a live web application with a working public demo and account sign-up. The product is still in early development, so the demo uses sample data and should not be mistaken for a live customer workspace.", "business", 1, []);
     if (/\b(contact|email|reach)\b/.test(q) && /\bmerivo\b/.test(q))
       return result("You can contact the Merivo team at contact@ahmadwebworks.dev. The contact form opens your email app with a pre-addressed message; it does not store the message on the Merivo website.", "contact", 1, []);
-    if (/\b(create|set up|make)\b/.test(q) && /\b(workspace|account)\b/.test(q) && /\bmerivo\b/.test(q))
+    if (/\b(create|set up|make)\b/.test(q) && /\b(workspace|account)\b/.test(q))
       return result("To create a Merivo workspace, visit https://merivo-pw21.vercel.app/get-started, enter your name, business name, email and password, then verify your email using the confirmation link.", "account", 1, []);
     const previousQuestion = getPreviousUserQuestion(history);
     const followUpCue = /^(and|also|what about|how about|what does it do|how does it work|what can it do|tell me more|more about it|more details|can you explain)\b/.test(q);
