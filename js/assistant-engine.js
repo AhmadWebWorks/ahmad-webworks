@@ -97,8 +97,7 @@
     if (!record || !record.content || !record.title) return -1;
     if (record.status && record.status !== "approved") return -1;
     if (record.is_public === false) return -1;
-    // A recognised intent is a hard category boundary, not merely a small score bonus.
-    if (intent && intent.category && record.category !== intent.category) return -1;
+    // Keep retrieval cross-category: real questions often span services, policies and product details.
     const q = normalize(question), qTokens = new Set(tokens(q));
     const title = normalize(record.title), content = normalize(record.content);
     const keywords = Array.isArray(record.keywords) ? record.keywords : [];
@@ -134,9 +133,15 @@
 
   function cleanSentence(text, max = 260) {
     const clean = String(text || "").replace(/\s+/g, " ").trim();
-    const first = clean.split(/(?<=[.!?])\s+/)[0].trim();
-    if (first.length <= max) return first;
-    return first.slice(0, max - 1).trimEnd() + "…";
+    const sentences = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
+    let answer = "";
+    for (const sentence of sentences.slice(0, 4)) {
+      const next = (answer + " " + sentence).trim();
+      if (next.length > max) break;
+      answer = next;
+    }
+    if (answer) return answer;
+    return clean.length <= max ? clean : clean.slice(0, max - 1).trimEnd() + "…";
   }
 
   function result(answer, intent, confidence, ids) {
@@ -155,7 +160,10 @@
     if (/^(thanks|thank you|thx|jazakallah|jazak allah)$/.test(q))
       return result("You're welcome! Let me know if you'd like help with a website project.", "thanks", 1, []);
 
+    const merivoQuery = /\bmerivo\b/i.test(question);
     let intent = detectIntent(question);
+    // Merivo has its own public knowledge domain; do not route its questions into AW canned replies.
+    if (merivoQuery) intent = null;
     let searchQuestion = question;
     const previousQuestion = getPreviousUserQuestion(history);
     const identityClaim = /^(yes|yeah|yep|that's me|that is me|correct|exactly|no[, ]+i am|i am the founder|i'm the founder|i m the founder|i am ahmad|i'm ahmad|i m ahmad|i am ahmad hassan khan|i'm ahmad hassan khan|i m ahmad hassan khan)\b/.test(q) ||
@@ -166,7 +174,7 @@
         knowledge.filter(r => r && r.category === "business" && r.status === "approved" && r.is_public !== false &&
           /founded by Ahmad Hassan Khan/i.test(r.content || "")).map(r => r.id).filter(Boolean).slice(0,1));
     }
-    if (!intent && explicitFollowUp && previousQuestion) {
+    if (!intent && !merivoQuery && explicitFollowUp && previousQuestion) {
       intent = detectIntent(previousQuestion);
       searchQuestion = question + " " + previousQuestion;
     }
@@ -177,7 +185,7 @@
       return result("That's outside my role at Ahmad WebWorks. I can help with our website services, portfolio, pricing or project inquiries.", "off_topic", 1, []);
 
     // Pricing answers are intentionally explicit: never let a portfolio concept win a budget question.
-    if (intent?.name === "pricing") {
+    if (!merivoQuery && intent?.name === "pricing") {
       const priceRecord = knowledge.find(r => r && r.category === "pricing" && r.status === "approved" && r.is_public !== false &&
         /fixed packages|quoted after|requirements are understood/i.test(r.content || ""));
       const ids = priceRecord?.id ? [priceRecord.id] : [];
@@ -198,24 +206,24 @@
       return result("Ahmad WebWorks doesn't offer fixed packages or publish a standard starting price. Each quote depends on the pages, features and content. For a project quote, contact us here: " + contactUrl + " or WhatsApp: " + whatsappUrl + " or email: " + emailUrl, "pricing", 1, [...ids, ...(contactRecord?.id ? [contactRecord.id] : [])]);
     }
 
-    if (intent?.name === "timeline") {
+    if (!merivoQuery && intent?.name === "timeline") {
       const timeRecord = knowledge.find(r => r && r.category === "pricing" && r.status === "approved" && r.is_public !== false &&
         /timeline|estimate/i.test((r.title || "") + " " + (r.content || "")));
       if (!timeRecord) return result("The timeline is agreed after we understand the website's pages, content and features. I don't have a verified standard delivery time to quote.", "timeline", 0.9, []);
       return result("The timeline is agreed after we understand your pages, content and features. I do not have a verified standard delivery time to quote.", "timeline", 0.95, timeRecord.id ? [timeRecord.id] : []);
     }
 
-    if (intent?.name === "existing_site") {
+    if (!merivoQuery && intent?.name === "existing_site") {
       const record = knowledge.find(r => r && r.category === "service" && r.status === "approved" && r.is_public !== false &&
         /existing website/i.test((r.title || "") + " " + (r.content || "")));
       return result(record ? cleanSentence(record.content, 260) : "Yes. We can review your existing website and discuss improvements to its layout, content, navigation or features.", "services", 1, record?.id ? [record.id] : []);
     }
 
-    if (intent?.name === "process") {
+    if (!merivoQuery && intent?.name === "process") {
       return result("Every project follows four steps: Discover — we understand your goals and requirements; Plan — we agree on the scope, pages, content and direction; Build — we design and develop the website; Deliver — we review, refine and hand over the finished website.", "process", 1, []);
     }
 
-    if (intent?.name === "services") {
+    if (!merivoQuery && intent?.name === "services") {
       return result("We offer website design, web development, mobile-responsive design and improvements to existing websites.", "services", 1,
         knowledge.filter(r => r && r.category === "service" && r.status === "approved" && r.is_public !== false).map(r => r.id).filter(Boolean));
     }
@@ -227,7 +235,7 @@
       return result("I don't have verified information about that yet. I can help with Ahmad WebWorks services, projects, pricing or project inquiries.", "fallback", 0, []);
     }
 
-    if (intent?.name === "portfolio") {
+    if (!merivoQuery && intent?.name === "portfolio") {
       const conceptName = /business dashboard/i.test(question) ? "business dashboard" :
         /creative portfolio/i.test(question) ? "creative portfolio" : "";
       if (conceptName) {
@@ -244,12 +252,15 @@
 
     const candidates = knowledge
       .filter(record => record && record.content && record.title)
+      .filter(record => !merivoQuery || record.metadata?.site === "merivo")
       .map(record => ({ record, score:scoreRecord(searchQuestion, record, intent) }))
       .filter(item => item.score >= 0)
       .sort((a,b) => b.score - a.score);
 
     if (!candidates.length || candidates[0].score < 4.5)
-      return result("I don't have verified information about that yet. I can help with Ahmad WebWorks services, projects, pricing or project inquiries.", "fallback", 0, []);
+      return result(merivoQuery
+        ? "I don't have verified public information about that Merivo detail yet. I can help with its published modules, capabilities, demo status and contact information."
+        : "I don't have verified information about that yet. I can help with Ahmad WebWorks services, projects, pricing or project inquiries.", "fallback", 0, []);
 
     const best = candidates[0], second = candidates[1];
     const margin = second ? best.score - second.score : best.score;
