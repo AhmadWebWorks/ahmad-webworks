@@ -74,6 +74,11 @@
     if (/\b(build|create|make|develop|design)\b/.test(q) && /\b(website|websites|site|store|online shop|ecommerce)\b/.test(q))
       return { name:"services", category:"service", score:8 };
 
+    if (/\\b(sign up|signup|create account|create workspace|sign in|log in|login|invitation|invitations|accept invitation)\\b/.test(q) ||
+        (/\\b(email|address)\\b/.test(q) && /\\b(verify|verification|confirm|confirmation)\\b/.test(q)) ||
+        (/\\bpassword\\b/.test(q) && /\\b(reset|forgot|change)\\b/.test(q)))
+      return { name:"account", category:"process", score:10 };
+
     for (const intent of INTENTS.slice(1)) {
       let score = 0;
       for (const term of intent.terms) {
