@@ -26,6 +26,7 @@
 
   const root = document.createElement("div");
   root.className = "aw-assistant";
+  root.style.setProperty("position", "fixed", "important");
   root.innerHTML = `
     <button class="aw-chat-launcher" type="button" aria-label="Open Ahmad WebWorks assistant. Drag to move." title="Tap to chat · drag to move" aria-expanded="false" aria-controls="aw-chat-window">
       <span class="aw-chat-launcher-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11h8M8 14.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
@@ -93,10 +94,10 @@
   const moveLauncherFreely = (x, y) => {
     const { width } = launcherSize();
     const safeX = clampX(x);
-    root.style.left = safeX + "px";
-    root.style.top = clampY(y) + "px";
-    root.style.right = "auto";
-    root.style.bottom = "auto";
+    root.style.setProperty("left", safeX + "px", "important");
+    root.style.setProperty("top", clampY(y) + "px", "important");
+    root.style.setProperty("right", "auto", "important");
+    root.style.setProperty("bottom", "auto", "important");
     root.classList.toggle("is-left-edge", safeX + width / 2 < window.innerWidth / 2);
     root.classList.remove("is-near-top");
   };
@@ -106,10 +107,10 @@
     const rightX = Math.max(8, window.innerWidth - width - 8);
     const useLeft = x + width / 2 < window.innerWidth / 2;
     const dockX = useLeft ? leftX : rightX;
-    root.style.left = dockX + "px";
-    root.style.top = clampY(y) + "px";
-    root.style.right = "auto";
-    root.style.bottom = "auto";
+    root.style.setProperty("left", dockX + "px", "important");
+    root.style.setProperty("top", clampY(y) + "px", "important");
+    root.style.setProperty("right", "auto", "important");
+    root.style.setProperty("bottom", "auto", "important");
     root.classList.toggle("is-left-edge", useLeft);
     root.classList.remove("is-near-top");
   };
@@ -127,6 +128,7 @@
       originY: rect.top,
       moved: false
     };
+    event.preventDefault();
     launcher.setPointerCapture?.(event.pointerId);
   });
   launcher.addEventListener("pointermove", (event) => {
