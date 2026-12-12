@@ -136,3 +136,34 @@
     min-height: 560px;
   }
 }
+
+
+/* Final responsive sizing: laptop chat uses roughly one-third of viewport width. */
+@media (min-width: 1024px) {
+  .aw-chat-window {
+    width: min(clamp(400px, 33.333vw, 640px), calc(100vw - 56px));
+    height: min( min(82dvh, 820px), calc(100dvh - 140px));
+    min-height: 560px;
+  }
+}
+
+/* Keep tablet layouts comfortable without applying the laptop proportion. */
+@media (min-width: 521px) and (max-width: 1023px) {
+  .aw-chat-window {
+    width: min(480px, calc(100vw - 40px));
+    height: min(680px, calc(100dvh - 120px));
+    min-height: 420px;
+  }
+}
+
+/* Phones: use almost the full available screen width and respect short viewports. */
+@media (max-width: 520px) {
+  .aw-chat-window {
+    left: auto;
+    right: 10px;
+    width: calc(100vw - 20px);
+    max-width: none;
+    height: min(650px, calc(100dvh - 94px));
+    min-height: min(360px, calc(100dvh - 110px));
+  }
+}
