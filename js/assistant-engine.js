@@ -176,6 +176,10 @@
           /what is ahmad webworks/i.test(r.title || "")));
       if (record) return result(cleanSentence(record.content, 700), isMerivo ? "business" : "business", 1, record.id ? [record.id] : []);
     }
+    if (bothBrandQuery && /\\b(part of|owned by|developed by|built by|product of|behind)\\b/.test(q)) {
+      const relationship = knowledge.find(r => r && r.slug === "merivo-aw-relationship" && r.status === "approved" && r.is_public !== false);
+      if (relationship) return result(cleanSentence(relationship.content, 700), "business", 1, relationship.id ? [relationship.id] : []);
+    }
     let searchQuestion = question;
     const identityClaim = /^(yes|yeah|yep|that's me|that is me|correct|exactly|no[, ]+i am|i am the founder|i'm the founder|i m the founder|i am ahmad|i'm ahmad|i m ahmad|i am ahmad hassan khan|i'm ahmad hassan khan|i m ahmad hassan khan)\b/.test(q) ||
       /\b(i am|i'm|i m) (the )?(founder|owner)\b/.test(q);
