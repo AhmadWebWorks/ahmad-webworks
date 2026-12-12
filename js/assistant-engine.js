@@ -240,7 +240,7 @@
     // Do not retrieve knowledge from one or two generic keywords without a clear intent.
     const queryTokens = tokens(q);
     const genericSignals = new Set(["project","projects","development","service","services","website","websites","site","work"]);
-    if (!intent && queryTokens.length <= 2 && queryTokens.some(word => genericSignals.has(word))) {
+    if (!merivoQuery && !intent && queryTokens.length <= 2 && queryTokens.some(word => genericSignals.has(word))) {
       return result("I don't have verified information about that yet. I can help with Ahmad WebWorks services, projects, pricing or project inquiries.", "fallback", 0, []);
     }
 
@@ -281,6 +281,7 @@
     for (const candidate of candidates.slice(1, 4)) {
       if (selected.length >= 3) break;
       if (candidate.score < Math.max(4.5, best.score * 0.72)) continue;
+      if (intent?.category && candidate.record.category !== intent.category) continue;
       const nearDuplicate = selected.some(item => diceSimilarity(item.record.content, candidate.record.content) > 0.78);
       if (nearDuplicate) continue;
       selected.push(candidate);
