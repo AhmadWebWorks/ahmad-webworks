@@ -102,6 +102,7 @@
     const title = normalize(record.title), content = normalize(record.content);
     const keywords = Array.isArray(record.keywords) ? record.keywords : [];
     let score = 0;
+    if (intent?.category) score += record.category === intent.category ? 3 : -0.5;
     if (title && q === title) score += 12;
     if (title && q.includes(title)) score += 8;
     for (const keyword of keywords) {
@@ -280,8 +281,8 @@
     for (const candidate of candidates.slice(1, 4)) {
       if (selected.length >= 3) break;
       if (candidate.score < Math.max(4.5, best.score * 0.72)) continue;
-      const sameSource = selected.some(item => item.record.source_id && item.record.source_id === candidate.record.source_id);
-      if (sameSource) continue;
+      const nearDuplicate = selected.some(item => diceSimilarity(item.record.content, candidate.record.content) > 0.78);
+      if (nearDuplicate) continue;
       selected.push(candidate);
     }
     const parts = selected.map((item, index) => cleanSentence(item.record.content, index === 0 ? 650 : 360));
