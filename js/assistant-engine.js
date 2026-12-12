@@ -161,7 +161,10 @@
     if (/^(thanks|thank you|thx|jazakallah|jazak allah)$/.test(q))
       return result("You're welcome! Let me know if you'd like help with a website project.", "thanks", 1, []);
 
-    const merivoQuery = /\bmerivo\b/i.test(question);
+    const previousQuestion = getPreviousUserQuestion(history);
+    const followUpCue = /^(and|also|what about|how about|what does it do|how does it work|what can it do|tell me more|more about it|more details|can you explain)\\b/.test(q);
+    const merivoQuery = /\\bmerivo\\b/i.test(question) || (followUpCue && /\\bmerivo\\b/i.test(previousQuestion));
+    const bothBrandQuery = /\\bahmad webworks\\b/i.test(question) && /\\bmerivo\\b/i.test(question);
     let intent = detectIntent(question);
     // Merivo has its own public knowledge domain; do not route its questions into AW canned replies.
     if (merivoQuery) intent = null;
@@ -174,7 +177,6 @@
       if (record) return result(cleanSentence(record.content, 700), isMerivo ? "business" : "business", 1, record.id ? [record.id] : []);
     }
     let searchQuestion = question;
-    const previousQuestion = getPreviousUserQuestion(history);
     const identityClaim = /^(yes|yeah|yep|that's me|that is me|correct|exactly|no[, ]+i am|i am the founder|i'm the founder|i m the founder|i am ahmad|i'm ahmad|i m ahmad|i am ahmad hassan khan|i'm ahmad hassan khan|i m ahmad hassan khan)\b/.test(q) ||
       /\b(i am|i'm|i m) (the )?(founder|owner)\b/.test(q);
     const explicitFollowUp = /^(and|also|what about|how about|tell me more|more about it|yes|yeah|yep|that's me|that is me|correct|exactly)\b/.test(q);
@@ -183,9 +185,14 @@
         knowledge.filter(r => r && r.category === "business" && r.status === "approved" && r.is_public !== false &&
           /founded by Ahmad Hassan Khan/i.test(r.content || "")).map(r => r.id).filter(Boolean).slice(0,1));
     }
-    if (!intent && !merivoQuery && explicitFollowUp && previousQuestion) {
-      intent = detectIntent(previousQuestion);
-      searchQuestion = question + " " + previousQuestion;
+    if (explicitFollowUp && previousQuestion) {
+      if (!intent && !merivoQuery) intent = detectIntent(previousQuestion);
+      if (merivoQuery || !intent) searchQuestion = question + " " + previousQuestion;
+    }
+    if (merivoQuery && tokens(q).length === 0) {
+      const overview = knowledge.find(r => r && r.metadata?.site === "merivo" &&
+        (r.slug === "merivo-overview" || /what is merivo/i.test(r.title || "")));
+      if (overview) return result(cleanSentence(overview.content, 700), "business", 1, overview.id ? [overview.id] : []);
     }
 
     if (intent?.name === "recruitment") {
@@ -206,7 +213,7 @@
 
     const candidates = knowledge
       .filter(record => record && record.content && record.title)
-      .filter(record => !merivoQuery || record.metadata?.site === "merivo")
+      .filter(record => bothBrandQuery || (merivoQuery ? record.metadata?.site === "merivo" : record.metadata?.site !== "merivo"))
       .map(record => ({ record, score:scoreRecord(searchQuestion, record, intent) }))
       .filter(item => item.score >= 0)
       .sort((a,b) => b.score - a.score);
