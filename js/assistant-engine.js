@@ -176,7 +176,7 @@
           /what is ahmad webworks/i.test(r.title || "")));
       if (record) return result(cleanSentence(record.content, 700), isMerivo ? "business" : "business", 1, record.id ? [record.id] : []);
     }
-    if (bothBrandQuery && /\\b(part of|owned by|developed by|built by|product of|behind)\\b/.test(q)) {
+    if (bothBrandQuery && /\b(part of|owned by|developed by|built by|product of|behind)\b/.test(q)) {
       const relationship = knowledge.find(r => r && r.slug === "merivo-aw-relationship" && r.status === "approved" && r.is_public !== false);
       if (relationship) return result(cleanSentence(relationship.content, 700), "business", 1, relationship.id ? [relationship.id] : []);
     }
