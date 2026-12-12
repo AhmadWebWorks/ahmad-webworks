@@ -164,7 +164,7 @@
     let intent = detectIntent(question);
     // Merivo has its own public knowledge domain; do not route its questions into AW canned replies.
     if (merivoQuery) intent = null;
-    const brandOverviewQuestion = /^(what is|tell me about|describe|explain)?\\s*(ahmad webworks|merivo)\\??$/.test(q);
+    const brandOverviewQuestion = /^(what is|tell me about|describe|explain)?\s*(ahmad webworks|merivo)\??$/.test(q);
     if (brandOverviewQuestion) {
       const isMerivo = /merivo/.test(q);
       const record = knowledge.find(r => r && r.status === "approved" && r.is_public !== false &&
