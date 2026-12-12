@@ -17,6 +17,9 @@ const knowledge = [
   {id:"merivo-relation",source_id:"merivo-main",slug:"merivo-aw-relationship",category:"business",title:"How Merivo relates to Ahmad WebWorks",content:"Merivo is a live product developed by Ahmad WebWorks. It has its own public product website and web application.",keywords:["Merivo","Ahmad WebWorks","part of Ahmad WebWorks","developed by Ahmad WebWorks","live product"],priority:100,status:"approved",is_public:true,metadata:{site:"merivo"}},
   {id:"join-team",source_id:"aw-join",category:"faq",title:"Join Our Team",content:"The public Join Our Team page invites interested people to share their professional details and portfolio. It does not list specific current vacancies.",keywords:["join team","career","recruitment","portfolio"],priority:85,status:"approved",is_public:true,metadata:{site:"ahmadwebworks"}},
   {id:"private",source_id:"aw-private",category:"contact",title:"Private draft contact note",content:"This is private content that must never be returned.",keywords:["secret"],priority:100,status:"approved",is_public:false,metadata:{site:"ahmadwebworks"}}
+];\n\n  {id:"merivo-currency-timezones",source_id:"merivo-demo",category:"capability",title:"Merivo currency and timezone options",content:"The public Merivo demo's currency selector includes 45 codes: USD, EUR, GBP, PKR, CAD, AUD, NZD, JPY, CNY, HKD, SGD, INR, BDT, LKR, AED, SAR, QAR, KWD, BHD, OMR, CHF, SEK, NOK, DKK, PLN, CZK, HUF, RON, TRY, RUB, BRL, MXN, ARS, CLP, ZAR, NGN, KES, EGP, THB, MYR, IDR, PHP, KRW, VND and ILS. The public demo timezone selector currently lists seven choices: America/New_York, America/Chicago, America/Los_Angeles, Europe/London, Europe/Berlin, Asia/Singapore and Australia/Sydney. Currency changes the display format only; the demo does not convert monetary amounts.",keywords:["Merivo","currency","currencies","currency codes","timezone","time zones","45 currencies","7 timezones"],priority:100,status:"approved",is_public:true,metadata:{site:"merivo"}},
+  {id:"merivo-notifications",source_id:"merivo-demo",category:"policy",title:"Are Merivo demo email notifications real?",content:"In the public Merivo demo, order notifications, low-stock alerts and the weekly digest are simulated preference toggles. The demo explicitly states that no emails are sent. The public marketing website does not document production notification delivery.",keywords:["Merivo","notifications","email notifications","email alerts","low stock alerts","weekly digest","no emails sent","simulated"],priority:100,status:"approved",is_public:true,metadata:{site:"merivo"}},
+  {id:"merivo-bulk-orders",source_id:"merivo-demo",category:"capability",title:"Can Merivo bulk update orders?",content:"The public Merivo Orders module supports selecting multiple orders and applying a bulk status change. Eligible orders can be marked processing, shipped or delivered. Cancelled orders cannot be bulk-updated.",keywords:["Merivo","bulk orders","bulk update","update multiple orders","select orders","processing","shipped","delivered","cancelled"],priority:95,status:"approved",is_public:true,metadata:{site:"merivo"}}
 ];
 
 test("normalizes case and punctuation",()=>assert.equal(engine.normalize("  HELLO, Ahmad!  "),"hello ahmad"));
@@ -99,4 +102,22 @@ test("does not verify a visitor's claimed founder identity",()=>{
   const out=engine.answerQuestion({question:"Yes, it's me",knowledge:[{id:"founder",source_id:"aw",category:"business",title:"Who founded Ahmad WebWorks?",content:"Ahmad WebWorks was founded by Ahmad Hassan Khan.",keywords:["founder"],priority:85,status:"approved",is_public:true}],history:[{role:"user",content:"Who is the founder?"}]});
   assert.equal(out.intent,"identity_boundary");
   assert.match(out.answer,/can't verify who is using this chat/i);
+});
+
+
+test("Merivo currency and timezone answers describe the public demo exactly",()=>{
+  const out=engine.answerQuestion({question:"Which currencies and timezones does Merivo support?",knowledge});
+  assert.match(out.answer,/USD, EUR, GBP, PKR/i);
+  assert.match(out.answer,/America\\/New_York/);
+  assert.match(out.answer,/display format only/i);
+});
+test("Merivo demo notification settings are not presented as real emails",()=>{
+  const out=engine.answerQuestion({question:"Does Merivo send real email notifications?",knowledge});
+  assert.match(out.answer,/simulated preference toggles/i);
+  assert.match(out.answer,/no emails are sent/i);
+});
+test("Merivo order bulk actions are retrieved from the right feature record",()=>{
+  const out=engine.answerQuestion({question:"Can I bulk update orders in Merivo?",knowledge});
+  assert.match(out.answer,/selecting multiple orders/i);
+  assert.match(out.answer,/processing, shipped or delivered/i);
 });
