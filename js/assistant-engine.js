@@ -175,6 +175,19 @@
     if (/\bdoes your contact form save my details\b|\bdoes the contact form store my details\b/.test(q))
       return result("Yes. The Ahmad WebWorks project enquiry form securely saves the details you submit so the team can review your request and contact you. Please don't include passwords, payment-card details or identity documents.", "privacy", 1, []);
     // Short, direct answers for common questions that previously fell through or pasted raw page text.
+    // Resolve common Merivo pricing questions explicitly; never let the Free record answer a Premium query.
+    const previousQuestionForPlan = getPreviousUserQuestion(history);
+    const merivoPlanContext = /\\bmerivo\\b/i.test(question) || /\\bmerivo\\b/i.test(previousQuestionForPlan);
+    if (merivoPlanContext && /\\b(premium|13\\.?99|thirteen ninety nine)\\b/.test(q))
+      return result("Merivo Premium costs $13.99 USD per month. It includes up to 100 products and 5 team members (including the owner), Advanced Analytics with custom date ranges and CSV/Excel exports, Invoicing & Sales Reports, and printable receipts for delivered orders.", "pricing", 1, []);
+    if (merivoPlanContext && /\\b(free|zero cost|no cost|free plan|free tier)\\b/.test(q))
+      return result("Merivo Free costs $0/month. It includes the core workspace modules, up to 20 products and 1 team member (the owner).", "pricing", 1, []);
+    if (merivoPlanContext && (/\\b(plans?|subscription|pricing|price|cost|how much)\\b/.test(q) || /^(and second|and the second|what is the second|second plan)\\??$/.test(q)))
+      return result("Merivo has two plans: Free at $0/month (20 products, 1 member) and Premium at $13.99/month (100 products, 5 members, Advanced Analytics exports/custom ranges, Invoicing & Sales Reports, and printable delivered-order receipts).", "pricing", 1, []);
+    if (/\\b(merivo|merive)\\b/.test(q) && /\\b(workspace|account)\\b/.test(q) && /\\b(secure|security|safe|protected|protect)\\b/.test(q))
+      return result("Merivo accounts require email verification, and access is through a signed-in account with a workspace or valid invitation. The public information describes these access controls but does not publish a full technical security specification, so I can't make broader security guarantees.", "privacy", 1, []);
+    if (/^(what'?s|whats|what is|define)\\s+saas\\??$/.test(q) || /\\bwhat does saas mean\\b/.test(q))
+      return result("SaaS means Software as a Service: software you use online, usually through a subscription, instead of installing and maintaining it yourself. Merivo is a SaaS-style business operations workspace.", "definition", 1, []);
     if (/\bwhat is saas\b|\bwhat does saas mean\b/.test(q))
       return result("SaaS means Software as a Service: software you access online, usually through a subscription, instead of installing and maintaining it yourself. Merivo is an example of a SaaS-style business workspace.", "definition", 1, []);
     if (/\b(security|secure|protect)\b/.test(q) && /\b(customers?|clients?|information|data|details|privacy)\b/.test(q))
