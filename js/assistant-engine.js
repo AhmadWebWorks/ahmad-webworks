@@ -175,7 +175,7 @@
     // Account and login questions belong to Merivo unless the visitor explicitly asks about Ahmad WebWorks.
     if (!merivoQuery && intent?.name === "account" && !/\bahmad webworks\b/i.test(question)) merivoQuery = true;
     // Merivo has its own public knowledge domain; do not route its questions into AW canned replies.
-    if (merivoQuery) intent = null;
+    if (merivoQuery && intent?.name !== "account") intent = null;
     const brandOverviewQuestion = /^(what is|tell me about|describe|explain)?\s*(ahmad webworks|merivo)\??$/.test(q);
     if (brandOverviewQuestion) {
       const isMerivo = /merivo/.test(q);
