@@ -167,3 +167,37 @@
     min-height: min(360px, calc(100dvh - 110px));
   }
 }
+
+
+/* Corrective laptop sizing: enforce the viewport-based width and prevent vertical overflow. */
+@media (min-width: 1024px) {
+  .aw-chat-window {
+    width: min(33.333vw, 640px);
+    max-width: calc(100vw - 56px);
+    height: calc(100dvh - 132px);
+    max-height: calc(100dvh - 132px);
+    min-height: 0;
+    bottom: 82px;
+  }
+}
+
+/* Short laptop screens need a shorter panel, not a forced minimum height. */
+@media (min-width: 768px) and (max-height: 700px) {
+  .aw-chat-window {
+    height: calc(100dvh - 112px);
+    max-height: calc(100dvh - 112px);
+    min-height: 0;
+    bottom: 72px;
+  }
+}
+
+/* Keep phone layout independent of desktop dimensions. */
+@media (max-width: 520px) {
+  .aw-chat-window {
+    width: calc(100vw - 20px);
+    height: calc(100dvh - 94px);
+    max-height: calc(100dvh - 94px);
+    min-height: 0;
+    bottom: 76px;
+  }
+}
