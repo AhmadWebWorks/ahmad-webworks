@@ -2,8 +2,9 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import "./assistant-engine.js";
 
 type KnowledgeRecord = {
-  id: string; category: string; title: string; content: string;
+  id: string; source_id?: string; slug?: string; category: string; title: string; content: string;
   keywords: string[]; status: string; is_public: boolean; priority: number;
+  metadata?: Record<string, unknown>;
 };
 type HistoryItem = { role: string; content: string };
 type EngineResult = {
