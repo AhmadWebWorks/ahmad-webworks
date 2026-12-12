@@ -1,4 +1,4 @@
-/* Ahmad WebWorks Assistant — deterministic, intent-first retrieval engine.
+/* Ahmad WebWorks Assistant — deterministic public-knowledge retrieval engine.
  * Answers are grounded in approved public knowledge. No paid AI API is used.
  */
 (function (root, factory) {
