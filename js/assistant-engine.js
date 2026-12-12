@@ -131,7 +131,7 @@
     return "";
   }
 
-  function cleanSentence(text, max = 260) {
+  function cleanSentence(text, max = 700) {
     const clean = String(text || "").replace(/\s+/g, " ").trim();
     const sentences = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
     let answer = "";
@@ -267,8 +267,20 @@
     if (second && margin < 0.25 && best.score < 7)
       return result("I’m not sure which detail you mean. Are you asking about our services, a portfolio project or pricing?", "clarify", 0.4, []);
 
-    return result(cleanSentence(best.record.content, 260), intent ? intent.name : best.record.category,
-      Math.max(0.55, Math.min(0.98, best.score / 12)), best.record.id ? [best.record.id] : []);
+    // Combine a few strongly related public records for broad questions, without dumping the whole library.
+    const selected = [best];
+    for (const candidate of candidates.slice(1, 4)) {
+      if (selected.length >= 3) break;
+      if (candidate.score < Math.max(4.5, best.score * 0.72)) continue;
+      const sameSource = selected.some(item => item.record.source_id && item.record.source_id === candidate.record.source_id);
+      if (sameSource) continue;
+      selected.push(candidate);
+    }
+    const parts = selected.map((item, index) => cleanSentence(item.record.content, index === 0 ? 650 : 360));
+    const answer = parts.join("\\n\\n");
+    const ids = selected.map(item => item.record.id).filter(Boolean);
+    return result(answer, intent ? intent.name : best.record.category,
+      Math.max(0.55, Math.min(0.98, best.score / 12)), ids);
   }
 
   return { normalize, tokens, detectIntent, diceSimilarity, scoreRecord, answerQuestion };
