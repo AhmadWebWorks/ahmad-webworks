@@ -162,8 +162,8 @@
       return result("You're welcome! Let me know if you'd like help with a website project.", "thanks", 1, []);
 
     const previousQuestion = getPreviousUserQuestion(history);
-    const followUpCue = /^(and|also|what about|how about|what does it do|how does it work|what can it do|tell me more|more about it|more details|can you explain)\\b/.test(q);
-    const merivoQuery = /\\bmerivo\\b/i.test(question) || (followUpCue && /\\bmerivo\\b/i.test(previousQuestion));
+    const followUpCue = /^(and|also|what about|how about|what does it do|how does it work|what can it do|tell me more|more about it|more details|can you explain)\b/.test(q);
+    const merivoQuery = /\bmerivo\b/i.test(question) || (followUpCue && /\bmerivo\b/i.test(previousQuestion));
     const bothBrandQuery = /\\bahmad webworks\\b/i.test(question) && /\\bmerivo\\b/i.test(question);
     let intent = detectIntent(question);
     // Merivo has its own public knowledge domain; do not route its questions into AW canned replies.
@@ -179,7 +179,7 @@
     let searchQuestion = question;
     const identityClaim = /^(yes|yeah|yep|that's me|that is me|correct|exactly|no[, ]+i am|i am the founder|i'm the founder|i m the founder|i am ahmad|i'm ahmad|i m ahmad|i am ahmad hassan khan|i'm ahmad hassan khan|i m ahmad hassan khan)\b/.test(q) ||
       /\b(i am|i'm|i m) (the )?(founder|owner)\b/.test(q);
-    const explicitFollowUp = /^(and|also|what about|how about|tell me more|more about it|yes|yeah|yep|that's me|that is me|correct|exactly)\b/.test(q);
+    const explicitFollowUp = /^(and|also|what about|how about|what does it do|how does it work|what can it do|tell me more|more about it|more details|can you explain|yes|yeah|yep|that's me|that is me|correct|exactly)\b/.test(q);
     if (identityClaim && (detectIntent(previousQuestion)?.name === "founder" || /\b(founder|owner)\b/.test(q))) {
       return result("I can share public information about Ahmad WebWorks, but I can't verify who is using this chat or confirm anyone's identity. The public business information lists Ahmad Hassan Khan as the founder.", "identity_boundary", 1,
         knowledge.filter(r => r && r.category === "business" && r.status === "approved" && r.is_public !== false &&
