@@ -79,3 +79,60 @@
   .aw-assistant.is-left-edge .aw-chat-window{left:10px;right:auto}
   .aw-assistant.is-near-top .aw-chat-window{top:76px;bottom:auto}
 }
+
+
+/* DESKTOP / LAPTOP LAYOUT — larger conversation surface and readable controls */
+@media (min-width: 768px) {
+  .aw-assistant { right: 28px; bottom: 28px; }
+  .aw-chat-launcher {
+    width: 62px;
+    min-width: 62px;
+    min-height: 62px;
+    padding: 11px;
+  }
+  .aw-chat-launcher-icon,
+  .aw-assistant:not(.is-open) .aw-chat-launcher-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .aw-chat-launcher-icon svg { width: 22px; height: 22px; }
+  .aw-chat-window {
+    width: min(480px, calc(100vw - 48px));
+    height: min(720px, calc(100dvh - 132px));
+    min-height: 520px;
+    bottom: 82px;
+    border-radius: 24px;
+  }
+  .aw-chat-header { gap: 14px; padding: 20px 21px 18px; }
+  .aw-chat-avatar { flex-basis: 48px; width: 48px; height: 48px; font-size: 14px; }
+  .aw-chat-heading strong { font-size: 16px; }
+  .aw-chat-status { font-size: 12px; }
+  .aw-chat-close { width: 38px; height: 38px; font-size: 23px; }
+  .aw-chat-messages { padding: 24px 21px 18px; }
+  .aw-chat-date { font-size: 11px; margin-bottom: 18px; }
+  .aw-chat-message { max-width: 90%; margin-bottom: 15px; padding: 14px 16px; font-size: 14px; line-height: 1.7; }
+  .aw-chat-chips { gap: 9px; margin-top: 16px; }
+  .aw-chat-chip { padding: 10px 13px; font-size: 12px; }
+  .aw-chat-notice { margin: 0 21px 12px; padding: 11px 13px; font-size: 11px; }
+  .aw-chat-form { gap: 10px; padding: 15px 17px; }
+  .aw-chat-input { min-height: 48px; max-height: 120px; padding: 13px 15px; font-size: 14px; }
+  .aw-chat-send { flex-basis: 48px; width: 48px; height: 48px; border-radius: 14px; }
+  .aw-chat-send svg { width: 20px; height: 20px; }
+  .aw-chat-powered { padding: 0 15px 12px; font-size: 10px; }
+  .aw-chat-message.aw-lead-card { padding: 17px; }
+  .aw-lead-title { font-size: 15px; }
+  .aw-lead-form { gap: 12px; }
+  .aw-lead-form label { font-size: 12px; }
+  .aw-lead-form input:not([type=checkbox]), .aw-lead-form textarea, .aw-lead-form select { padding: 10px 12px; font-size: 13px; }
+  .aw-lead-submit { padding: 12px 15px; font-size: 13px; }
+  .aw-lead-help { font-size: 11px; }
+}
+
+/* Wide desktop screens get a roomier panel without changing mobile/tablet sizing. */
+@media (min-width: 1200px) {
+  .aw-chat-window {
+    width: 500px;
+    height: min(760px, calc(100dvh - 140px));
+    min-height: 560px;
+  }
+}
