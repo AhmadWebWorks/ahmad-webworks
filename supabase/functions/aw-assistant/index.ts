@@ -127,9 +127,9 @@ async function handleChat(supabase: ReturnType<typeof getAdminClient>, body: Rec
   if (userInsertError) throw userInsertError;
 
   const { data: knowledge, error: knowledgeError } = await supabase.from("assistant_knowledge")
-    .select("id,category,title,content,keywords,status,is_public,priority")
+    .select("id,source_id,slug,category,title,content,keywords,status,is_public,priority,metadata")
     .eq("status", "approved").eq("is_public", true)
-    .order("priority", { ascending: false }).limit(100);
+    .order("priority", { ascending: false }).limit(150);
   if (knowledgeError) throw knowledgeError;
 
   const engine = (globalThis as typeof globalThis & {
