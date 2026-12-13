@@ -201,3 +201,168 @@
     bottom: 76px;
   }
 }
+
+
+/* ==========================================================
+   AW LUXE MOTION — Phase 2: assistant micro-interactions
+   Decorative-only. Conversation, drag and form logic unchanged.
+   ========================================================== */
+.aw-assistant{--aw-chat-glow:rgba(105,132,255,.34)}
+.aw-chat-launcher{
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  box-shadow:0 14px 38px rgba(50,75,180,.38),0 0 0 0 rgba(120,145,255,.24),inset 0 1px 0 rgba(255,255,255,.22);
+  animation:awLauncherBreathe 4.8s ease-in-out infinite;
+}
+.aw-chat-launcher::before{
+  content:"";
+  position:absolute;
+  inset:-5px;
+  z-index:-1;
+  border:1px solid rgba(157,177,255,.25);
+  border-radius:inherit;
+  opacity:0;
+  transform:scale(.94);
+  animation:awLauncherHalo 4.8s ease-out infinite;
+  pointer-events:none;
+}
+.aw-chat-launcher::after{
+  content:"✦";
+  position:absolute;
+  top:-5px;
+  right:-3px;
+  color:#e0e7ff;
+  font-size:13px;
+  text-shadow:0 0 12px rgba(180,196,255,.95);
+  animation:awSparkle 3.2s ease-in-out infinite;
+  pointer-events:none;
+}
+.aw-chat-launcher:hover{animation-play-state:paused;filter:brightness(1.09)}
+.aw-chat-launcher-icon{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 18px rgba(190,202,255,.08);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s ease;
+}
+.aw-chat-launcher:hover .aw-chat-launcher-icon{transform:rotate(-7deg) scale(1.06);background:rgba(255,255,255,.24)}
+.aw-chat-window{
+  border-color:rgba(174,190,255,.27);
+  box-shadow:0 28px 90px rgba(0,0,0,.55),0 0 0 1px rgba(135,157,255,.07),0 0 52px rgba(82,123,255,.16);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.aw-assistant.is-open .aw-chat-window{
+  animation:awChatReveal .34s cubic-bezier(.2,.8,.2,1) both;
+}
+.aw-chat-header{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(115deg,rgba(82,123,255,.22),rgba(155,112,255,.16) 58%,rgba(82,123,255,.12));
+}
+.aw-chat-header::after{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 -45%;
+  width:32%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.075),transparent);
+  transform:skewX(-18deg);
+  animation:awHeaderSheen 8s ease-in-out infinite;
+  pointer-events:none;
+}
+.aw-chat-avatar{
+  position:relative;
+  box-shadow:0 7px 20px rgba(82,123,255,.25),0 0 22px rgba(111,139,255,.18);
+}
+.aw-chat-avatar::after{
+  content:"";
+  position:absolute;
+  inset:-4px;
+  border:1px solid rgba(173,190,255,.3);
+  border-radius:17px;
+  animation:awAvatarGlow 3.5s ease-in-out infinite;
+  pointer-events:none;
+}
+.aw-chat-status-dot{
+  background:#8fe0b2;
+  box-shadow:0 0 0 3px rgba(143,224,178,.09),0 0 11px rgba(143,224,178,.55);
+  animation:awStatusPulse 2.8s ease-in-out infinite;
+}
+.aw-chat-message{
+  animation:awMessageEnter .24s ease-out both;
+}
+.aw-chat-message.is-user{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 5px 18px rgba(63,91,190,.08);
+}
+.aw-chat-message.is-pending{
+  color:#cbd6ff;
+  border-color:rgba(133,157,255,.18);
+  animation:awPending 1.5s ease-in-out infinite;
+}
+.aw-chat-chip{
+  transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.aw-chat-chip:hover{
+  transform:translateY(-2px);
+  box-shadow:0 7px 18px rgba(82,123,255,.13);
+}
+.aw-chat-send{
+  box-shadow:0 6px 17px rgba(82,123,255,.2);
+  transition:transform .2s ease,filter .2s ease,box-shadow .2s ease;
+}
+.aw-chat-send:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(82,123,255,.3)}
+.aw-chat-send:active{transform:scale(.96)}
+.aw-chat-input{transition:border-color .2s ease,box-shadow .2s ease}
+.aw-chat-input:focus{border-color:rgba(137,160,255,.65);box-shadow:0 0 0 3px rgba(82,123,255,.12),0 0 22px rgba(82,123,255,.07)}
+.aw-chat-close{transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.aw-chat-close:hover{transform:rotate(90deg);border-color:rgba(173,190,255,.32)}
+.aw-chat-notice{border-color:rgba(173,190,255,.1)}
+@keyframes awLauncherBreathe{
+  0%,100%{box-shadow:0 14px 38px rgba(50,75,180,.38),0 0 0 0 rgba(120,145,255,0),inset 0 1px 0 rgba(255,255,255,.22)}
+  50%{box-shadow:0 16px 42px rgba(50,75,180,.44),0 0 25px 2px rgba(120,145,255,.12),inset 0 1px 0 rgba(255,255,255,.25)}
+}
+@keyframes awLauncherHalo{
+  0%{opacity:0;transform:scale(.94)}
+  18%{opacity:.5}
+  75%,100%{opacity:0;transform:scale(1.2)}
+}
+@keyframes awSparkle{
+  0%,100%{opacity:.35;transform:translate(0,1px) scale(.75) rotate(0)}
+  50%{opacity:1;transform:translate(1px,-2px) scale(1.12) rotate(24deg)}
+}
+@keyframes awChatReveal{
+  from{opacity:0;transform:translateY(15px) scale(.975);filter:blur(3px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@keyframes awHeaderSheen{
+  0%,58%{left:-45%;opacity:0}
+  68%{opacity:1}
+  88%,100%{left:125%;opacity:0}
+}
+@keyframes awAvatarGlow{
+  0%,100%{opacity:.25;transform:scale(1)}
+  50%{opacity:.75;transform:scale(1.055)}
+}
+@keyframes awStatusPulse{
+  0%,100%{opacity:.72}
+  50%{opacity:1}
+}
+@keyframes awMessageEnter{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes awPending{
+  0%,100%{opacity:.65}
+  50%{opacity:1}
+}
+@media(hover:none){
+  .aw-chat-chip:hover,.aw-chat-send:hover,.aw-chat-close:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .aw-chat-launcher,.aw-chat-launcher::before,.aw-chat-launcher::after,
+  .aw-chat-header::after,.aw-chat-avatar::after,.aw-chat-status-dot,
+  .aw-chat-message,.aw-chat-message.is-pending,.aw-assistant.is-open .aw-chat-window{
+    animation:none!important;
+  }
+  .aw-chat-launcher-icon,.aw-chat-chip,.aw-chat-send,.aw-chat-close,.aw-chat-input{
+    transition:none!important;
+  }
+}
