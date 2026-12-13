@@ -990,3 +990,64 @@ section,
     transform:none!important;
   }
 }
+
+
+/* SYSTEMATIC POLISH — restrained motion, luminous details, clear interaction */
+.hero-visual{isolation:isolate}
+.hero-visual::before,.hero-visual::after{
+  content:"";position:absolute;pointer-events:none;z-index:0;border-radius:50%;
+}
+.hero-visual::before{
+  width:9px;height:9px;top:8%;right:13%;
+  background:#c6d2ff;box-shadow:0 0 10px 3px rgba(130,157,255,.65),0 0 34px 8px rgba(130,157,255,.25);
+  animation:aw-spark-drift 5.8s ease-in-out infinite;
+}
+.hero-visual::after{
+  width:5px;height:5px;left:7%;bottom:15%;
+  background:#c9b7ff;box-shadow:0 0 9px 3px rgba(155,112,255,.65),0 0 26px 7px rgba(155,112,255,.22);
+  animation:aw-spark-drift 7s ease-in-out -2s infinite reverse;
+}
+.browser-card{
+  border-color:rgba(160,179,255,.19);
+  box-shadow:0 32px 90px -35px rgba(0,0,0,.82),0 0 0 1px rgba(255,255,255,.025),0 0 54px rgba(82,123,255,.10);
+  transition:transform .55s var(--ease),border-color .45s ease,box-shadow .55s ease;
+}
+.browser-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 20%,rgba(170,190,255,.055) 48%,transparent 72%);
+  transform:translateX(-120%);animation:aw-panel-sweep 9s ease-in-out infinite;
+}
+.hero-visual:hover .browser-card{
+  transform:translateY(-5px);
+  border-color:rgba(160,179,255,.34);
+  box-shadow:0 38px 100px -35px rgba(0,0,0,.85),0 0 58px rgba(82,123,255,.16);
+}
+.float-chip{
+  border-color:rgba(173,190,255,.2);
+  box-shadow:0 12px 34px rgba(0,0,0,.24),0 0 24px rgba(82,123,255,.08);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.service-card,.project-card,.path-card,.why-card{
+  transition:transform .38s var(--ease),border-color .38s ease,background .38s ease,box-shadow .38s ease;
+}
+.service-card:hover,.project-card:hover,.path-card:hover,.why-card:hover{
+  border-color:rgba(130,157,255,.32);
+  box-shadow:0 22px 55px -35px rgba(82,123,255,.45);
+}
+.btn:focus-visible,.nav-link:focus-visible{
+  outline:2px solid #b9c8ff;outline-offset:4px;
+}
+@keyframes aw-spark-drift{
+  0%,100%{transform:translate3d(0,0,0) scale(.85);opacity:.55}
+  50%{transform:translate3d(-9px,-13px,0) scale(1.18);opacity:1}
+}
+@keyframes aw-panel-sweep{
+  0%,65%,100%{transform:translateX(-120%)}
+  82%{transform:translateX(120%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-visual::before,.hero-visual::after,.browser-card::after{animation:none}
+  .browser-card,.service-card,.project-card,.path-card,.why-card{transition:none}
+  .hero-visual:hover .browser-card{transform:none}
+}
