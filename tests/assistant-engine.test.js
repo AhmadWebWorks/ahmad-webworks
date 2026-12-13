@@ -111,7 +111,7 @@ test("does not verify a visitor's claimed founder identity",()=>{
 
 test("Merivo currency and timezone answers describe the public demo exactly",()=>{
   const out=engine.answerQuestion({question:"Which currencies and timezones does Merivo support?",knowledge});
-  assert.match(out.answer,/USD, EUR, GBP, PKR/i);
+  assert.match(out.answer,/USD, EUR, GBP and PKR/i);
   assert.match(out.answer,/America\/New_York/);
   assert.match(out.answer,/display format only/i);
 });
