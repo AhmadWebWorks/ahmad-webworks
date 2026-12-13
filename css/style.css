@@ -901,3 +901,92 @@ section,
 /* INTERNAL TEAM PORTAL FOOTER LINK */
 .footer-team-login{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem .85rem;border:1px solid var(--border);border-radius:999px;color:var(--text);font-size:.8rem;font-weight:650;text-decoration:none;opacity:.9;transition:background .2s ease,border-color .2s ease,opacity .2s ease}
 .footer-team-login:hover,.footer-team-login:focus-visible{background:var(--surface,rgba(255,255,255,.06));border-color:var(--muted);opacity:1;text-decoration:none;outline-offset:3px}
+
+
+/* ==========================================================
+   AW LUXE MOTION — Phase 1
+   Decorative-only enhancement. No layout or application logic.
+   ========================================================== */
+:root{
+  --aw-glow:rgba(105,132,255,.24);
+  --aw-edge:rgba(166,181,255,.22);
+}
+:focus-visible{
+  outline:2px solid rgba(166,181,255,.9);
+  outline-offset:4px;
+}
+.site-header.scrolled{
+  box-shadow:0 10px 35px rgba(0,0,0,.18);
+}
+.brand-mark{
+  position:relative;
+  isolation:isolate;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+}
+.brand:hover .brand-mark{
+  transform:translateY(-2px) rotate(-4deg);
+  box-shadow:0 9px 28px rgba(82,123,255,.42),0 0 22px rgba(155,112,255,.18);
+}
+.hero-bg::after{
+  content:"";
+  position:absolute;
+  inset:8% 4% auto;
+  height:440px;
+  pointer-events:none;
+  opacity:.5;
+  background:
+    radial-gradient(2px 2px at 13% 28%,rgba(207,218,255,.9),transparent 70%),
+    radial-gradient(2px 2px at 31% 71%,rgba(151,174,255,.8),transparent 70%),
+    radial-gradient(1.5px 1.5px at 68% 22%,rgba(224,213,255,.9),transparent 70%),
+    radial-gradient(2px 2px at 87% 57%,rgba(151,174,255,.8),transparent 70%);
+  animation:awSparkleDrift 12s ease-in-out infinite alternate;
+}
+@keyframes awSparkleDrift{
+  from{transform:translate3d(0,0,0);opacity:.28}
+  to{transform:translate3d(0,-9px,0);opacity:.62}
+}
+.hero-visual .browser-card{
+  transition:transform .5s var(--ease),border-color .5s ease,box-shadow .5s ease;
+  border-color:rgba(166,181,255,.16);
+}
+.hero-visual:hover .browser-card{
+  transform:translateY(-4px);
+  border-color:rgba(166,181,255,.3);
+  box-shadow:0 34px 75px -22px rgba(0,0,0,.72),0 0 34px rgba(82,123,255,.12);
+}
+.path-card,.why-card,.project-card,.service-card,.founder-feature-portrait,
+.case-study-feature,.cta-panel{
+  transition:transform .38s var(--ease),border-color .38s ease,box-shadow .38s ease;
+}
+.path-card:hover,.why-card:hover,.project-card:hover{
+  border-color:var(--aw-edge);
+  box-shadow:0 18px 48px rgba(0,0,0,.22),0 0 24px rgba(82,123,255,.07);
+}
+.service-card:hover{
+  border-color:var(--aw-edge);
+}
+.btn:active{transform:translateY(0) scale(.985)}
+.text-link,.sc-link,.path-link{
+  transition:color .25s ease,text-shadow .25s ease;
+}
+.text-link:hover,.sc-link:hover,.path-link:hover{
+  color:#d9e1ff;
+  text-shadow:0 0 18px rgba(137,160,255,.28);
+}
+.site-footer a:not(.brand):hover{
+  color:#dce3ff;
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+  .reveal{opacity:1!important;transform:none!important}
+  .float-chip,.hv-orbit,.hero-bg::after{animation:none!important}
+  .btn:hover,.service-card:hover,.path-card:hover,.why-card:hover,.project-card:hover{
+    transform:none!important;
+  }
+}
