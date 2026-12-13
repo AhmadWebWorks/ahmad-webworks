@@ -169,13 +169,13 @@
       return result("You're welcome! Let me know if you'd like help with a website project.", "thanks", 1, []);
 
     // Small, explicit fixes for the remaining questions from the latest live test.
-    if (/\\b(account creation|create an account|creating an account|how to signup|how do i sign up|how can i sign up|signup|sign up)\\b/.test(q))
-      return result("Create your Merivo account at https://merivo-pw21.vercel.app/get-started. Enter your name, business name, email and password, then open the email confirmation link to activate your account.", "account", 1, []);
-    if (/\\b(reach|contact)\\b/.test(q) && /\\b(sign ?up|signup|account|register)\\b/.test(q) && /\\bmerivo\\b/.test(q))
+    if (/\b(reach|contact)\b/.test(q) && /\b(sign ?up|signup|account|register)\b/.test(q) && /\bmerivo\b/.test(q))
       return result("Contact the Merivo team at contact@ahmadwebworks.dev, or create an account at https://merivo-pw21.vercel.app/get-started. You'll need to verify your email to activate your workspace.", "contact", 1, []);
-    if (/\\b(privacy policy|privacy policies|privacy notice|how do you handle my information|how is my data handled)\\b/.test(q))
+    if (/\b(account creation|create an account|creating an account|how to signup|how do i sign up|how can i sign up|signup|sign up)\b/.test(q))
+      return result("Create your Merivo account at https://merivo-pw21.vercel.app/get-started. Enter your name, business name, email and password, then open the email confirmation link to activate your account.", "account", 1, []);
+    if (/\b(privacy policy|privacy policies|privacy notice|how do you handle my information|how is my data handled)\b/.test(q))
       return result("Ahmad WebWorks uses the details submitted through its enquiry form to review and respond to project requests. Personal information is not sold. Access controls help protect submitted information, and some records may be retained for legal, security or operational reasons. No online system can guarantee absolute security.", "privacy", 1, []);
-    if (/\\b(what services does ahmad webworks provide|what services does ahmad webworks offer|ahmad webworks services|services of ahmad webworks)\\b/.test(q))
+    if (/\b(what services does ahmad webworks provide|what services does ahmad webworks offer|ahmad webworks services|services of ahmad webworks)\b/.test(q))
       return result("Ahmad WebWorks offers website design, web development, responsive design and improvements to existing websites. We discuss your goals and agree on the pages, features and scope before development begins.", "services", 1, []);
     if (/\bwhat services do you offer\b|\bwhat services do you provide\b/.test(q))
       return result("Ahmad WebWorks provides website design, web development, responsive design and improvements to existing websites. We agree the pages, features and scope with each client before work begins.", "services", 1, []);
