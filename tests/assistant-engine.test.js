@@ -71,7 +71,7 @@ test("Merivo inventory questions retrieve the inventory feature details",()=>{
 test("Merivo pricing answers describe the current Free and Premium plans",()=>{
   const out=engine.answerQuestion({question:"Does Merivo have fixed pricing?",knowledge});
   assert.match(out.answer,/Free at \$0 USD\/month/i);
-  assert.match(out.answer,/Premium at \$13\.99\/month/i);
+  assert.match(out.answer,/Premium at \$13\.99 USD\/month/i);
   assert.match(out.answer,/100 products, 5 members/i);
 });
 test("Merivo follow-up questions retain product context",()=>{
