@@ -169,46 +169,10 @@
       return result("You're welcome! Let me know if you'd like help with a website project.", "thanks", 1, []);
 
     // Small, explicit fixes for the remaining questions from the latest live test.
-    if (/\b(reach|contact)\b/.test(q) && /\b(sign ?up|signup|account|register)\b/.test(q) && /\bmerivo\b/.test(q))
-      return result("Contact the Merivo team at contact@ahmadwebworks.dev, or create an account at https://merivo-pw21.vercel.app/get-started. You'll need to verify your email to activate your workspace.", "contact", 1, []);
-    if (/\b(account creation|create an account|creating an account|how to signup|how do i sign up|how can i sign up|signup|sign up)\b/.test(q))
-      return result("Create your Merivo account at https://merivo-pw21.vercel.app/get-started. Enter your name, business name, email and password, then open the email confirmation link to activate your account.", "account", 1, []);
-    if (/\b(privacy policy|privacy policies|privacy notice|how do you handle my information|how is my data handled)\b/.test(q))
-      return result("Ahmad WebWorks uses the details submitted through its enquiry form to review and respond to project requests. Personal information is not sold. Access controls help protect submitted information, and some records may be retained for legal, security or operational reasons. No online system can guarantee absolute security.", "privacy", 1, []);
-    if (/\b(what services does ahmad webworks provide|what services does ahmad webworks offer|ahmad webworks services|services of ahmad webworks)\b/.test(q))
-      return result("Ahmad WebWorks offers website design, web development, responsive design and improvements to existing websites. We discuss your goals and agree on the pages, features and scope before development begins.", "services", 1, []);
-    if (/\bwhat services do you offer\b|\bwhat services do you provide\b/.test(q))
-      return result("Ahmad WebWorks provides website design, web development, responsive design and improvements to existing websites. We agree the pages, features and scope with each client before work begins.", "services", 1, []);
-    if (/\bwhat can merivo do\b|\bwhat does merivo do\b|\bmerivo features\b/.test(q))
-      return result("Merivo brings product catalogues, inventory, orders, customers and business analytics into one workspace. It helps businesses track stock, manage order progress, understand customer activity and review performance.", "capability", 1, []);
-    if (/\bdoes your contact form save my details\b|\bdoes the contact form store my details\b/.test(q))
-      return result("Yes. The Ahmad WebWorks project enquiry form securely saves the details you submit so the team can review your request and contact you. Please don't include passwords, payment-card details or identity documents.", "privacy", 1, []);
-    // Short, direct answers for common questions that previously fell through or pasted raw page text.
-    if (/^(what is|what s|whats|tell me about|describe)\s+merivo\??$/.test(q))
-      return result("Merivo is a business operations platform that brings products, inventory, orders, customers and performance insights into one workspace. It is a live web application with a public sample-data demo and account sign-up; the product is still in early development.", "business", 1, []);
-    // Resolve common Merivo pricing questions explicitly; never let the Free record answer a Premium query.
-    const previousQuestionForPlan = getPreviousUserQuestion(history);
-    const merivoPlanContext = /\bmerivo\b/i.test(question) || /\bmerivo\b/i.test(previousQuestionForPlan);
-    if (merivoPlanContext && /\b(premium|13\.?99|thirteen ninety nine)\b/.test(q))
-      return result("Merivo Premium costs $13.99 USD per month. It includes up to 100 products and 5 team members (including the owner), Advanced Analytics with custom date ranges and CSV/Excel exports, Invoicing & Sales Reports, and printable receipts for delivered orders.", "pricing", 1, []);
-    if (merivoPlanContext && /\b(free|zero cost|no cost|free plan|free tier)\b/.test(q))
-      return result("Merivo Free costs $0/month. It includes the core workspace modules, up to 20 products and 1 team member (the owner).", "pricing", 1, []);
-    if (merivoPlanContext && (/\b(plans?|subscription|pricing|price|cost|how much)\b/.test(q) || /^(and second|and the second|what is the second|second plan)\??$/.test(q)))
-      return result("Merivo has two plans: Free at $0/month (20 products, 1 member) and Premium at $13.99/month (100 products, 5 members, Advanced Analytics exports/custom ranges, Invoicing & Sales Reports, and printable delivered-order receipts).", "pricing", 1, []);
-    if (/\b(merivo|merive)\b/.test(q) && /\b(workspace|account)\b/.test(q) && /\b(secure|security|safe|protected|protect)\b/.test(q))
-      return result("Merivo accounts require email verification, and access is through a signed-in account with a workspace or valid invitation. The public information describes these access controls but does not publish a full technical security specification, so I can't make broader security guarantees.", "privacy", 1, []);
-    if (/^(what'?s|what s|whats|what is|define)\s+saas\??$/.test(q) || /\bwhat does saas mean\b/.test(q))
-      return result("SaaS means Software as a Service: software you use online, usually through a subscription, instead of installing and maintaining it yourself. Merivo is a SaaS-style business operations workspace.", "definition", 1, []);
-    if (/\bwhat is saas\b|\bwhat does saas mean\b/.test(q))
-      return result("SaaS means Software as a Service: software you access online, usually through a subscription, instead of installing and maintaining it yourself. Merivo is an example of a SaaS-style business workspace.", "definition", 1, []);
-    if (/\b(security|secure|protect)\b/.test(q) && /\b(customers?|clients?|information|data|details|privacy)\b/.test(q))
-      return result("Ahmad WebWorks uses access controls and server-side processing to help protect information shared through its website. We limit use of enquiry details to responding to requests and maintaining necessary records; no online system can guarantee absolute security.", "privacy", 1, []);
-    if (/\b(merivo|merive)\b/.test(q) && /\b(link|url|website|visit|open)\b/.test(q))
-      return result("You can visit Merivo at https://merivo-pw21.vercel.app/ to explore the product, or create an account at https://merivo-pw21.vercel.app/get-started.", "contact", 1, []);
-    if (/\b(merivo|merive)\b/.test(q) && /\b(live|under development|development|real product|just demo|only demo)\b/.test(q))
-      return result("Merivo is a live web application with a working public demo and account sign-up. The product is still in early development, so the demo uses sample data and should not be mistaken for a live customer workspace.", "business", 1, []);
-    if (/\b(contact|email|reach)\b/.test(q) && /\bmerivo\b/.test(q))
+    if (/\\b(contact|reach)\\b/.test(q) && /\\bmerivo\\b/.test(q) || /\\b(email address|contact email)\\b/.test(q) && /\\bmerivo\\b/.test(q))
       return result("You can contact the Merivo team at contact@ahmadwebworks.dev. The contact form opens your email app with a pre-addressed message; it does not store the message on the Merivo website.", "contact", 1, []);
+    if (/\\bmerivo\\b/.test(q) && /\\b(password|forgot password|reset)\\b/.test(q))
+      return result("On the Merivo sign-in page, choose the Forgot password link and follow the recovery instructions. If a workspace invitation has expired or was already accepted, ask the workspace owner to send a new invitation.", "account", 1, knowledge.filter(r => r && r.id === "merivo-signin-invitations").map(r => r.id));
     if (/\b(create|set up|make)\b/.test(q) && /\b(workspace|account)\b/.test(q))
       return result("To create a Merivo workspace, visit https://merivo-pw21.vercel.app/get-started, enter your name, business name, email and password, then verify your email using the confirmation link.", "account", 1, []);
     const previousQuestion = getPreviousUserQuestion(history);
