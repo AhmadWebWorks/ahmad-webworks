@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const engine = require("../js/assistant-engine.js");
 
 const knowledge = [
-  {id:"price",source_id:"aw-price",category:"pricing",title:"Does Ahmad WebWorks have fixed packages or prices?",content:"Ahmad WebWorks does not currently offer fixed packages or publish a standard starting price. Each project is quoted after its pages, features, content and requirements are understood. For a project quote, use https://ahmadwebworks.dev/contact.html or WhatsApp https://wa.me/923704513823.",keywords:["pricing","packages","cost","website price","quote","estimate","charge","how much"],priority:100,status:"approved",is_public:true,metadata:{site:"ahmadwebworks"}},
+  {id:"price",source_id:"aw-price",category:"pricing",title:"Does Ahmad WebWorks have fixed packages or prices?",content:"Ahmad WebWorks does not offer fixed packages or publish a standard starting price. Each project is quoted after its requirements are understood; request a quote at https://ahmadwebworks.dev/contact.html or WhatsApp https://wa.me/923704513823.",keywords:["pricing","packages","cost","website price","quote","estimate","charge","how much"],priority:100,status:"approved",is_public:true,metadata:{site:"ahmadwebworks"}},
   {id:"design",source_id:"aw-services",category:"service",title:"Website design",content:"Website design includes page structure, typography, colour and clear calls to action.",keywords:["web design","website layout","visual design","services"],priority:90,status:"approved",is_public:true,metadata:{site:"ahmadwebworks"}},
   {id:"development",source_id:"aw-services-2",category:"service",title:"Web development",content:"Web development turns an agreed design into a working website.",keywords:["website development","coding","functional website","services"],priority:90,status:"approved",is_public:true,metadata:{site:"ahmadwebworks"}},
   {id:"contact",source_id:"aw-contact",category:"contact",title:"How can I contact Ahmad WebWorks?",content:"Contact Ahmad WebWorks through WhatsApp at https://wa.me/923704513823 or by email at ahmadhassankhan79@gmail.com. The official contact page is https://ahmadwebworks.dev/contact.html.",keywords:["WhatsApp","email","contact details"],priority:100,status:"approved",is_public:true,metadata:{site:"ahmadwebworks"}},
@@ -68,10 +68,11 @@ test("Merivo inventory questions retrieve the inventory feature details",()=>{
   assert.match(out.answer,/movement log/i);
   assert.ok(out.matchedKnowledgeIds.includes("merivo-inventory"));
 });
-test("Merivo pricing answers do not invent subscription prices",()=>{
+test("Merivo pricing answers describe the current Free and Premium plans",()=>{
   const out=engine.answerQuestion({question:"Does Merivo have fixed pricing?",knowledge});
-  assert.match(out.answer,/does not publish exact subscription prices/i);
-  assert.doesNotMatch(out.answer,/\$\d+|Rs\.?\s*\d+/);
+  assert.match(out.answer,/Free at \\$0\\/month/i);
+  assert.match(out.answer,/Premium at \\$13\\.99\\/month/i);
+  assert.match(out.answer,/100 products, 5 members/i);
 });
 test("Merivo follow-up questions retain product context",()=>{
   const out=engine.answerQuestion({question:"What about analytics?",knowledge,history:[{role:"user",content:"What is Merivo?"}]});
