@@ -179,6 +179,12 @@
       return result("To create a Merivo workspace, visit https://merivo-pw21.vercel.app/get-started, enter your name, business name, email and password, then verify your email using the confirmation link.", "account", 1, []);
     if (/\bmerivo\b/.test(q) && /\b(currency|currencies|timezone|timezones|time zone)\b/.test(q))
       return result("The Merivo demo offers 45 display currencies, including USD, EUR, GBP and PKR, plus seven timezone choices such as America/New_York, America/Chicago and Europe/London. Currency changes the display format only; it does not convert amounts.", "capability", 1, knowledge.filter(r => r && r.id === "merivo-currency-timezones").map(r => r.id));
+    if (/\bmerivo\b/.test(q) && /\b(premium|13\.99)\b/.test(q))
+      return result("Merivo Premium costs $13.99 USD per month. It includes up to 100 products and 5 workspace members (including the owner), Advanced Analytics with custom date ranges and CSV/Excel-compatible exports, Invoicing & Sales Reports, and printable receipts for delivered orders.", "pricing", 1, []);
+    if (/\bmerivo\b/.test(q) && /\b(free|zero cost|no cost)\b/.test(q))
+      return result("Merivo Free costs $0 USD per month. It includes Overview, Products, Inventory, Orders, Customers, standard Analytics and Settings, up to 20 products and 1 workspace member (the owner).", "pricing", 1, []);
+    if (/\bmerivo\b/.test(q) && /\b(plans?|subscription|pricing|price|cost|how much)\b/.test(q))
+      return result("Merivo has two plans: Free at $0 USD/month (20 products and 1 member) and Premium at $13.99 USD/month (100 products, 5 members, Advanced Analytics with custom ranges and exports, Invoicing & Sales Reports, and printable delivered-order receipts).", "pricing", 1, []);
     const previousQuestion = getPreviousUserQuestion(history);
     const followUpCue = /^(and|also|what about|how about|what does it do|how does it work|what can it do|tell me more|more about it|more details|can you explain)\b/.test(q);
     let merivoQuery = /\bmerivo\b/i.test(question) || (followUpCue && /\bmerivo\b/i.test(previousQuestion));
