@@ -169,11 +169,11 @@
       return result("You're welcome! Let me know if you'd like help with a website project.", "thanks", 1, []);
 
     // Small, explicit fixes for the remaining questions from the latest live test.
-    if (/\\bmerivo\\b/.test(q) && /\\b(notification|notifications|email alert|low stock alert|weekly digest)\\b/.test(q))
+    if (/\bmerivo\b/.test(q) && /\b(notification|notifications|email alert|low stock alert|weekly digest)\b/.test(q))
       return result("In the public Merivo demo, order notifications, low-stock alerts and the weekly digest are simulated preference toggles. No emails are sent by these demo settings.", "policy", 1, knowledge.filter(r => r && r.id === "merivo-notifications").map(r => r.id));
-    if (/\\b(contact|reach)\\b/.test(q) && /\\bmerivo\\b/.test(q) || /\\b(email address|contact email)\\b/.test(q) && /\\bmerivo\\b/.test(q))
+    if (/\b(contact|reach)\b/.test(q) && /\bmerivo\b/.test(q) || /\b(email address|contact email)\b/.test(q) && /\bmerivo\b/.test(q))
       return result("You can contact the Merivo team at contact@ahmadwebworks.dev. The contact form opens your email app with a pre-addressed message; it does not store the message on the Merivo website.", "contact", 1, []);
-    if (/\\bmerivo\\b/.test(q) && /\\b(password|forgot password|reset)\\b/.test(q))
+    if (/\bmerivo\b/.test(q) && /\b(password|forgot password|reset)\b/.test(q))
       return result("On the Merivo sign-in page, choose the Forgot password link and follow the recovery instructions. If a workspace invitation has expired or was already accepted, ask the workspace owner to send a new invitation.", "account", 1, knowledge.filter(r => r && r.id === "merivo-signin-invitations").map(r => r.id));
     if (/\b(create|set up|make)\b/.test(q) && /\b(workspace|account)\b/.test(q))
       return result("To create a Merivo workspace, visit https://merivo-pw21.vercel.app/get-started, enter your name, business name, email and password, then verify your email using the confirmation link.", "account", 1, []);
@@ -273,6 +273,6 @@
   }
 
   return { normalize, tokens, detectIntent, diceSimilarity, scoreRecord, answerQuestion };
-});    if (/\\bmerivo\\b/.test(q) && /\\b(currency|currencies|timezone|timezones|time zone)\\b/.test(q))
+});    if (/\bmerivo\b/.test(q) && /\b(currency|currencies|timezone|timezones|time zone)\b/.test(q))
       return result("The Merivo demo offers 45 display currencies, including USD, EUR, GBP and PKR, plus seven timezone choices such as America/New_York, America/Chicago and Europe/London. Currency changes the display format only; it does not convert amounts.", "capability", 1, knowledge.filter(r => r && r.id === "merivo-currency-timezones").map(r => r.id));
 
