@@ -1,0 +1,21 @@
+/* AW SYSTEM INTERFACE — decorative UI layer; existing auth and business logic remain unchanged */
+:root{--sys-line:rgba(120,153,255,.22);--sys-cyan:#69e2ee;--sys-blue:#83a8ff;--sys-red:#ff647c}
+body:has(.portal){background:radial-gradient(ellipse at 50% -16%,rgba(63,101,207,.24),transparent 48%),linear-gradient(180deg,#070b16,#0a1121 52%,#070b16);background-attachment:fixed}
+.portal{width:min(1460px,95%);margin:106px auto 72px}
+#workspace{animation:sys-arrive .55s cubic-bezier(.2,.75,.2,1) both}
+@keyframes sys-arrive{from{opacity:0;transform:translateY(14px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+#workspace>div:first-child,.executive-nav,.executive-page,.portal-overview-panel,.portal-detail-panel,.portal-form,#login.panel,#inviteSetup.panel{border-color:var(--sys-line);background:linear-gradient(145deg,rgba(14,24,44,.97),rgba(8,14,27,.98));box-shadow:0 18px 54px rgba(0,0,0,.24)}
+.portal-eyebrow{color:var(--sys-cyan);text-shadow:0 0 18px rgba(105,226,238,.22)}
+.executive-nav .tab.active{color:#eaf6ff;border-color:rgba(105,226,238,.25);background:linear-gradient(100deg,rgba(71,130,225,.2),rgba(119,83,197,.13));box-shadow:inset 2px 0 var(--sys-cyan)}
+.executive-kpi{border-color:rgba(120,153,255,.19);background:linear-gradient(145deg,rgba(23,39,69,.92),rgba(11,20,38,.98))}
+.executive-kpi:after{background:linear-gradient(90deg,transparent,var(--sys-cyan),var(--sys-blue),transparent)}
+.executive-kpi strong{color:#eaf3ff;text-shadow:0 0 25px rgba(111,160,255,.17)}
+.portal-project-card{border-color:rgba(120,153,255,.16);background:linear-gradient(130deg,rgba(19,32,56,.9),rgba(10,18,34,.95));transition:transform .25s,border-color .25s,box-shadow .25s}
+.portal-project-card:hover{transform:translateY(-2px);border-color:rgba(131,168,255,.4)}
+.portal-account-pill,.portal-status{border-color:rgba(105,226,238,.2);background:rgba(105,226,238,.055);color:#c9f6f8}
+.portal-account-pill span{background:#65e2b1;box-shadow:0 0 12px rgba(101,226,177,.65)}
+.fields input:focus,.fields textarea:focus,.portal-form input:focus,.portal-form textarea:focus,.portal-form select:focus,.executive-form input:focus,.executive-form textarea:focus,.executive-form select:focus{border-color:rgba(105,226,238,.62);box-shadow:0 0 0 3px rgba(105,226,238,.09);outline:none}
+#logout{border-color:rgba(255,100,124,.28);background:rgba(255,100,124,.07);color:#ffb1bd}
+@media(min-width:1500px){.portal{width:min(1540px,94%)}.executive-layout{grid-template-columns:248px minmax(0,1fr);gap:24px}}
+@media(max-width:650px){.portal{width:calc(100% - 24px);margin:90px auto 42px}}
+@media(prefers-reduced-motion:reduce){#workspace{animation:none}.portal-project-card,.executive-nav .tab{transition:none}.portal-project-card:hover{transform:none}}
