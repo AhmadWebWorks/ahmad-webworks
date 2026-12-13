@@ -177,6 +177,8 @@
       return result("On the Merivo sign-in page, choose the Forgot password link and follow the recovery instructions. If a workspace invitation has expired or was already accepted, ask the workspace owner to send a new invitation.", "account", 1, knowledge.filter(r => r && r.id === "merivo-signin-invitations").map(r => r.id));
     if (/\b(create|set up|make)\b/.test(q) && /\b(workspace|account)\b/.test(q))
       return result("To create a Merivo workspace, visit https://merivo-pw21.vercel.app/get-started, enter your name, business name, email and password, then verify your email using the confirmation link.", "account", 1, []);
+    if (/\bmerivo\b/.test(q) && /\b(currency|currencies|timezone|timezones|time zone)\b/.test(q))
+      return result("The Merivo demo offers 45 display currencies, including USD, EUR, GBP and PKR, plus seven timezone choices such as America/New_York, America/Chicago and Europe/London. Currency changes the display format only; it does not convert amounts.", "capability", 1, knowledge.filter(r => r && r.id === "merivo-currency-timezones").map(r => r.id));
     const previousQuestion = getPreviousUserQuestion(history);
     const followUpCue = /^(and|also|what about|how about|what does it do|how does it work|what can it do|tell me more|more about it|more details|can you explain)\b/.test(q);
     let merivoQuery = /\bmerivo\b/i.test(question) || (followUpCue && /\bmerivo\b/i.test(previousQuestion));
@@ -273,6 +275,4 @@
   }
 
   return { normalize, tokens, detectIntent, diceSimilarity, scoreRecord, answerQuestion };
-});    if (/\bmerivo\b/.test(q) && /\b(currency|currencies|timezone|timezones|time zone)\b/.test(q))
-      return result("The Merivo demo offers 45 display currencies, including USD, EUR, GBP and PKR, plus seven timezone choices such as America/New_York, America/Chicago and Europe/London. Currency changes the display format only; it does not convert amounts.", "capability", 1, knowledge.filter(r => r && r.id === "merivo-currency-timezones").map(r => r.id));
-
+});
