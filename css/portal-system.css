@@ -97,3 +97,51 @@ table td,table th{border-bottom-color:rgba(130,163,230,.12)}
 @media(max-width:850px){#login.panel{max-width:650px;grid-template-columns:1fr;grid-template-rows:auto auto auto auto;min-height:0}#login.panel:after{display:none}.aw-system-login-visual{grid-column:1;grid-row:1;min-height:300px;padding:32px 28px 42px;border-right:0;border-bottom:1px solid rgba(130,163,230,.15)}.aw-system-emblem{width:58px;height:58px;border-radius:17px;font-size:19px}.aw-system-kicker{margin-top:22px}.aw-system-login-title{font-size:2.4rem;margin-top:13px}.aw-system-login-copy{margin:12px 0 15px}.aw-system-readout{padding:8px 0}.aw-system-coordinate{left:28px;bottom:12px}.aw-orbit{left:75%;top:50%;width:270px;height:270px}.aw-orbit-two{width:350px;height:350px}#login h1,#login>p,#login form,#login .muted{grid-column:1;margin-left:28px;margin-right:28px}#login h1{grid-row:2;margin-top:28px}#login>p:not(.muted){grid-row:3;margin-bottom:20px}#login form{grid-row:4;margin-bottom:12px}#login .portal-session-note{grid-row:5;margin-bottom:28px}}
 @media(max-width:560px){.portal{width:calc(100% - 22px);margin:91px auto 45px}.portal:before{font-size:8px;margin-bottom:12px}#login.panel{border-radius:17px!important;margin-top:3vh}.aw-system-login-visual{min-height:275px;padding:25px 21px 38px}.aw-system-login-title{font-size:2.1rem}.aw-system-login-copy{font-size:.82rem}.aw-system-coordinate{left:21px}#login h1,#login>p,#login form,#login .muted{margin-left:21px;margin-right:21px}#login h1{margin-top:23px}.executive-nav{scrollbar-width:thin;scrollbar-color:rgba(130,170,255,.35) transparent}.executive-nav .tab{min-height:43px}.executive-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.executive-kpi{padding:14px;min-height:112px}.executive-kpi strong{font-size:1.9rem}#workspace>div:first-child{padding:22px!important;align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* SYSTEM EXPERIENCE PASS — clearer hierarchy and stable login grid */
+#login.panel{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:auto auto minmax(0,1fr) auto;min-width:0}
+#login.panel>*{min-width:0}
+#login .aw-system-login-visual{min-width:0;max-width:100%;overflow:hidden}
+#login h1,#login>p,#login form,#login .muted{min-width:0;overflow-wrap:anywhere}
+#login .muted{grid-row:auto}
+#login .portal-session-note{grid-row:auto}
+#login form{min-width:0}
+#login .fields{min-width:0}
+#login .fields label,#login .fields input{min-width:0;max-width:100%}
+#login .fields input{width:100%}
+#workspace{min-width:0}
+#workspace>div:first-child{isolation:isolate}
+#workspace>div:first-child>*{position:relative;z-index:1}
+.executive-layout{gap:18px}
+.executive-nav{align-self:start;position:sticky;top:104px;max-height:calc(100dvh - 124px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.executive-nav .tab{display:flex;align-items:center;gap:10px;text-align:left}
+.executive-page{min-width:0;overflow:hidden}
+.executive-page>*{min-width:0}
+.executive-kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.executive-kpi{isolation:isolate}
+.executive-kpi:before{content:"";position:absolute;inset:auto -35px -75px auto;width:145px;height:145px;border:1px solid rgba(140,232,237,.12);border-radius:50%;box-shadow:0 0 0 18px rgba(140,232,237,.025),0 0 0 38px rgba(140,232,237,.018);z-index:-1}
+.portal-overview-panel,.portal-detail-panel,.portal-form,.portal-project-card{min-width:0;overflow:hidden}
+.portal-detail-heading,.portal-overview-heading{gap:14px;flex-wrap:wrap}
+.portal-project-list{min-width:0}
+.portal-project-card h3,.portal-project-card p{overflow-wrap:anywhere}
+.executive-form input,.executive-form textarea,.executive-form select,.portal-form input,.portal-form textarea,.portal-form select{max-width:100%;min-width:0}
+@media(max-width:850px){
+ #login.panel{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto auto;min-height:0}
+ #login .aw-system-login-visual{grid-column:1;grid-row:1;min-height:290px}
+ #login h1{grid-column:1;grid-row:2}
+ #login>p:not(.muted){grid-column:1;grid-row:3}
+ #login form{grid-column:1;grid-row:4}
+ #login .muted{grid-column:1;grid-row:auto}
+ #login .portal-session-note{grid-column:1;grid-row:auto}
+ .executive-nav{position:relative;top:auto;max-height:none;overflow:visible}
+ .executive-page{padding:18px!important}
+}
+@media(max-width:560px){
+ #login.panel{width:100%;max-width:100%;margin:3vh auto 0}
+ #login .aw-system-login-visual{min-height:260px;padding:24px 20px 38px}
+ #login h1,#login>p,#login form,#login .muted{margin-left:20px;margin-right:20px}
+ .executive-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .executive-kpi{min-width:0}
+ .executive-nav .tab{white-space:normal}
+}

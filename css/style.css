@@ -1091,3 +1091,48 @@ body{background-image:radial-gradient(ellipse at 50% -18%,rgba(75,105,220,.13),t
 @media(max-width:900px){.hero-grid{gap:2.6rem}.hero-visual{max-width:620px}.portfolio-art{min-height:190px}}
 @media(max-width:640px){.section{padding:68px 0}.inner-hero,.about-hero{padding-top:126px!important;padding-bottom:44px!important}.inner-hero::before,.about-hero::before,.team-hero::before,.application-section::before{width:95vw;right:-48%;top:-45%}.inner-hero::after,.about-hero::after,.team-hero::after,.application-section::after{right:11%;top:19%}.portfolio-art{min-height:168px}.portfolio-content{padding:1.15rem}.privacy-content section{padding:1.1rem .9rem}.cta-panel{padding:2.8rem 1.1rem}.hero-visual{min-height:350px}}
 @media(prefers-reduced-motion:reduce){.inner-hero::after,.about-hero::after,.team-hero::after,.application-section::after{animation:none}.portfolio-art img{transition:none}.portfolio-card:hover .portfolio-art img{transform:none}}
+
+
+/* 2026-12-14 VISUAL ALIGNMENT PASS — homepage hero crystal + code panel */
+.home-page .hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(420px,.98fr);gap:clamp(2rem,4vw,4rem)}
+.home-page .hero-content,.home-page .hero-visual{min-width:0}
+.home-page .hero-visual{position:relative;isolation:isolate;min-height:520px;display:flex;align-items:center;justify-content:center;padding:58px 14px 44px}
+.home-page .hero-system-art{position:absolute;z-index:0;pointer-events:none;left:50%;top:50%;width:min(112%,650px);height:auto;max-width:none;aspect-ratio:1;object-fit:contain;transform:translate(-50%,-50%);opacity:.78;mix-blend-mode:screen;filter:drop-shadow(0 0 32px rgba(111,139,255,.18))}
+.home-page .hv-glow{inset:14% 10%;border-radius:50%;background:radial-gradient(closest-side,rgba(94,121,255,.24),rgba(125,87,226,.08) 55%,transparent 78%)}
+.home-page .hv-orbit{inset:4% 2%;opacity:.38}
+.home-page .browser-card{z-index:2;width:min(100%,480px);margin:0 auto;transform:translateY(8px);border-radius:18px;background:rgba(8,13,27,.82);box-shadow:0 28px 80px rgba(0,0,0,.46),0 0 0 1px rgba(155,179,255,.07),0 0 40px rgba(82,123,255,.12)}
+.home-page .hero-visual:hover .browser-card{transform:translateY(3px)}
+.home-page .browser-bar{min-height:48px}
+.home-page .b-url{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-page .code-area{padding:1.25rem clamp(.85rem,2vw,1.4rem);font-size:clamp(.68rem,.9vw,.82rem);line-height:1.95;overflow:hidden}
+.home-page .code-line{width:min(var(--w,100%),100%);max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.home-page .cursor-line{white-space:normal;overflow-wrap:anywhere}
+.home-page .chip-a{top:7%;right:1%;z-index:4}
+.home-page .chip-b{bottom:12%;left:0;z-index:4}
+.home-page .chip-c{top:56%;right:-1%;z-index:4}
+@media(max-width:1024px){
+ .home-page .hero-grid{grid-template-columns:minmax(0,1fr);gap:2.6rem}
+ .home-page .hero-visual{width:min(100%,650px);min-height:510px;margin:0 auto}
+ .home-page .hero-system-art{width:min(100%,610px)}
+ .home-page .browser-card{width:min(100%,490px)}
+ .home-page .chip-a{right:4%}.home-page .chip-b{left:4%}.home-page .chip-c{right:3%}
+}
+@media(max-width:640px){
+ .home-page .hero-visual{min-height:440px;padding:48px 8px 38px}
+ .home-page .hero-system-art{width:125%;max-width:none;opacity:.62}
+ .home-page .browser-card{width:calc(100% - 10px);transform:none}
+ .home-page .hero-visual:hover .browser-card{transform:none}
+ .home-page .browser-bar{padding:.65rem .7rem;gap:5px}
+ .home-page .b-dot{width:8px;height:8px;flex:0 0 auto}
+ .home-page .b-url{font-size:.58rem;max-width:145px;padding:.25rem .4rem}
+ .home-page .code-area{padding:.9rem .65rem;font-size:clamp(.59rem,2.2vw,.72rem);line-height:1.85}
+ .home-page .chip-a{top:1%;right:7px}
+ .home-page .chip-b{bottom:7%;left:7px}
+ .home-page .chip-c{top:53%;right:5px}
+}
+@media(max-width:390px){
+ .home-page .hero-visual{min-height:410px}
+ .home-page .hero-system-art{width:138%}
+ .home-page .code-area{font-size:.59rem}
+ .home-page .chip-a,.home-page .chip-b,.home-page .chip-c{font-size:.62rem;padding:.34rem .5rem}
+}
