@@ -1,5 +1,5 @@
 
-import { initPartnerWorkspace, initPartnerAdmin } from "./partner-module.js";
+import { initPartnerWorkspace, initPartnerAdmin } from "./partner-module.js?v=20261215-studio1";
 import { createClient } from
 "https://esm.sh/@supabase/supabase-js@2";
 
