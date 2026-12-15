@@ -114,7 +114,7 @@ export async function initPartnerAdmin(db) {
       const form=event.currentTarget, button=event.submitter, values=new FormData(form), out=root.querySelector("#partnerInviteMsg");
       button.disabled=true; out.textContent="Sending invitation...";
       try {
-        const {data,error}=await db.functions.invoke("invite-team-member",{body:{action:"invite_partner",email:values.get("email"),full_name:values.get("full_name")}});
+        const {data,error}=await db.functions.invoke("invite-partner",{body:{action:"invite_partner",email:values.get("email"),full_name:values.get("full_name")}});
         if(error) throw error;
         if(data?.error) throw new Error(data.error);
         out.textContent=data.message || "Partner invitation sent.";
