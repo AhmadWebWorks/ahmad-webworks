@@ -1,4 +1,5 @@
 
+import { initPartnerWorkspace, initPartnerAdmin } from "./partner-module.js";
 import { createClient } from
 "https://esm.sh/@supabase/supabase-js@2";
 
@@ -70,6 +71,7 @@ async function endPortalSession(message, announce = true) {
   user = null;
   profile = null;
   $("workspace")?.classList.add("hidden");
+  $("partnerWorkspace")?.classList.add("hidden");
   $("inviteSetup")?.classList.add("hidden");
   $("login")?.classList.remove("hidden");
   if (message) msg("loginMsg", message);
@@ -328,7 +330,8 @@ async function boot() {
   const roles = {
     admin: "Founder / Administrator",
     pa: "Personal Assistant",
-    employee: "Employee Workspace"
+    employee: "Employee Workspace",
+    partner: "Partner Workspace"
   };
 
   $("roleText").textContent =
@@ -345,7 +348,7 @@ async function boot() {
 
     await loadAdmin();
     document.querySelectorAll("#admin [data-tab]").forEach(x => x.classList.toggle("active", x.dataset.tab === "overview"));
-    ["apps","people","work","reviews","reports"].forEach(id => $(id).classList.add("hidden"));
+    ["apps","people","work","reviews","reports","partners"].forEach(id => $(id).classList.add("hidden"));
     $("overview").classList.remove("hidden");
 
   } else if (profile.role === "pa") {
@@ -359,7 +362,7 @@ async function boot() {
       x.classList.toggle("active", x.dataset.tab === "apps");
     });
 
-    ["overview","people","work","reviews","reports"].forEach(id => $(id).classList.add("hidden"));
+    ["overview","people","work","reviews","reports","partners"].forEach(id => $(id).classList.add("hidden"));
     $("apps").classList.remove("hidden");
 
     await loadPA();
@@ -367,8 +370,14 @@ async function boot() {
   } else if (profile.role === "employee") {
     $("employee").classList.remove("hidden");
     $("admin").classList.add("hidden");
-
+    $("partnerWorkspace").classList.add("hidden");
     await loadEmployee();
+
+  } else if (profile.role === "partner") {
+    $("admin").classList.add("hidden");
+    $("employee").classList.add("hidden");
+    $("partnerWorkspace").classList.remove("hidden");
+    await initPartnerWorkspace(db, user);
 
   } else {
     throw new Error("Unrecognized account role.");
@@ -573,6 +582,7 @@ async function loadAdmin() {
   renderFounderWork(assignments.data, submissions.data, activeEmployeeProfiles);
   renderFounderOverview(apps.data, people.data, portfolios.data, projects.data, assignments.data, submissions.data);
   renderFounderReports(apps.data, people.data, portfolios.data, projects.data, assignments.data);
+  await initPartnerAdmin(db);
 
   msg("globalMsg", "Founder command centre loaded.");
 }
@@ -1050,7 +1060,7 @@ document.addEventListener("click", event => {
   if (profile?.role !== "admin" && button.dataset.tab !== "apps") return;
   const page = button.dataset.tab;
   document.querySelectorAll("#admin [data-tab]").forEach(x => x.classList.toggle("active", x.dataset.tab === page));
-  ["overview","apps","people","work","reviews","reports"].forEach(id => {
+  ["overview","apps","people","work","reviews","reports","partners"].forEach(id => {
     const section = $(id);
     if (section) section.classList.toggle("hidden", id !== page);
   });
