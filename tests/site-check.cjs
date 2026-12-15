@@ -16,7 +16,9 @@ const PAGES = [
   "privacy.html",
   "portal.html",
   "password-recovery.html",
-  "team-member.html"
+  "team-member.html",
+  "partners.html",
+  "partner.html"
 ];
 const VIEWPORTS = [320, 360, 390, 640, 768, 1024, 1280, 1440];
 const failures = [];
