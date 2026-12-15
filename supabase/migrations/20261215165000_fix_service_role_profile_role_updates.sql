@@ -7,11 +7,11 @@ language plpgsql
 set search_path = ''
 as $function$
 begin
-  if case
+  if (case
     when coalesce(auth.jwt() ->> 'role', '') = 'service_role' then true
     when current_user in ('service_role', 'postgres') then true
     else (select private.is_admin())
-  end then
+  end) then
     new.updated_at := now();
     return new;
   end if;
