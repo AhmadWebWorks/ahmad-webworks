@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/team.css">
   <link rel="stylesheet" href="css/portal.css?v=20261124-premium1">
   <link rel="stylesheet" href="css/portal-system.css?v=20261214-system3">
+  <link rel="stylesheet" href="css/partner-module.css?v=20261215-general-partners">
 
   <style>
     .portal {
@@ -154,7 +155,7 @@
       <p id="loginMsg" class="msg" role="status"></p>
     </form>
 
-    <p class="muted">Employee and PA accounts are invitation-only.</p>
+    <p class="muted">Employee, PA and Partner accounts are invitation-only.</p>
     <p class="muted portal-session-note">Security: You are signed out when you leave the portal, open another Ahmad WebWorks page, or remain inactive for 10 minutes.</p>
   </section>
 
@@ -208,6 +209,7 @@
           <button type="button" class="tab" data-tab="work">⚑ <span>Work Command</span></button>
           <button type="button" class="tab" data-tab="reviews">✧ <span>Portfolio Reviews</span></button>
           <button type="button" class="tab" data-tab="reports">▥ <span>Reports & Analytics</span></button>
+          <button type="button" class="tab" data-tab="partners">♧ <span>Partners & Referrals</span></button>
         </nav>
         <div class="executive-pages">
           <section id="overview" class="panel executive-page">
@@ -269,6 +271,7 @@
           </section>
           <section id="reviews" class="panel executive-page hidden"><h2>Portfolio Reviews</h2><p class="muted">Approve and publish employee profiles and project work.</p><div id="reviewsList"></div></section>
           <section id="reports" class="panel executive-page hidden"><span class="portal-eyebrow">OPERATIONS INTELLIGENCE</span><h2>Reports & Analytics</h2><p class="muted">Live summaries calculated from the current portal records.</p><div id="ceoReports"></div></section>
+          <section id="partners" class="panel executive-page hidden"><span class="portal-eyebrow">COLLABORATION NETWORK</span><h2>Partners & Referrals</h2><p class="muted">Invite independent partners, approve public profiles and manage incoming project inquiries.</p><div id="partnerAdminMount"></div></section>
         </div>
       </div>
     </div>
@@ -387,6 +390,7 @@
       </form>
     </div>
 
+    <section id="partnerWorkspace" class="hidden"></section>
     <p id="globalMsg" class="msg"></p>
   </section>
 </main>
