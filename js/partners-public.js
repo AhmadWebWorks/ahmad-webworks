@@ -36,7 +36,7 @@ async function profilePage(){
   msg.textContent="";
   if(!payload.client_name||payload.client_name.length>120){msg.textContent="Please enter your name (up to 120 characters).";return;}
   if(!payload.contact_email&&!payload.contact_phone){msg.textContent="Please add an email address or phone / WhatsApp number so the partner can contact you.";return;}
-  if(payload.contact_email&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(payload.contact_email)){msg.textContent="Please enter a valid email address.";return;}
+  if(payload.contact_email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.contact_email)){msg.textContent="Please enter a valid email address.";return;}
   if(payload.project_details.length<10){msg.textContent="Please describe your project in at least 10 characters.";return;}
   if(payload.project_details.length>5000){msg.textContent="Your project brief is too long. Please keep it under 5,000 characters.";return;}
   button.disabled=true;button.textContent="Sending inquiry…";msg.textContent="Sending your inquiry securely…";
