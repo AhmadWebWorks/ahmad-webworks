@@ -8,3 +8,6 @@ verify_jwt = false
 
 [functions.invite-team-member]
 verify_jwt = true
+
+[functions.invite-partner]
+verify_jwt = true

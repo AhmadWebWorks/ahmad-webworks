@@ -65,12 +65,20 @@ Deno.serve(async (req: Request) => {
     });
     if (inviteError || !invited?.user?.id) throw inviteError ?? new Error("Invitation did not return a user.");
 
-    const { error: roleError } = await admin.from("profiles")
+    const { data: assignedProfile, error: roleError } = await admin.from("profiles")
       .update({ role: "partner", account_status: "active" })
-      .eq("id", invited.user.id);
-    if (roleError) {
-      await admin.from("profiles").update({ account_status: "suspended" }).eq("id", invited.user.id);
-      throw new Error("Invitation was created but Partner role assignment failed. The account has been suspended; inspect it before retrying.");
+      .eq("id", invited.user.id)
+      .select("id,role,account_status")
+      .maybeSingle();
+    if (roleError || !assignedProfile ||
+        assignedProfile.role !== "partner" ||
+        assignedProfile.account_status !== "active") {
+      const { error: suspendError } = await admin.from("profiles")
+        .update({ account_status: "suspended" })
+        .eq("id", invited.user.id);
+      console.error("Partner role assignment failed:", roleError?.message ?? "Profile row was not updated");
+      if (suspendError) console.error("Partner account suspension also failed:", suspendError.message);
+      throw new Error("The invitation account was created, but Partner access could not be verified. The account was suspended where possible; contact the Founder before retrying.");
     }
 
     return Response.json({
