@@ -115,7 +115,7 @@ export async function initPartnerWorkspace(db, user) {
     if(action==="cancel-form"){b.closest("form").classList.add("hidden");return;}
     const isService=action.includes("service"),collection=isService?state.services:state.projects,item=collection.find(x=>x.id===b.dataset.id);if(!item)return;
     if(action.startsWith("delete-")){if(!confirm("Delete this entry? This cannot be undone."))return;b.disabled=true;const out=await db.from(isService?"partner_services":"partner_projects").delete().eq("id",item.id);if(out.error)notice(out.error.message);else{await refresh();notice("Entry deleted.");}return;}
-    if(action.startsWith("edit-")){const f=root.querySelector(isService?"#psServiceForm":"#psProjectForm");f.reset();f.classList.remove("hidden");for(const [k,v] of Object.entries(item)){if(f.elements[k])f.elements[k].value=Array.isArray(v)?v.join(", "):v??"";}f.elements.id.value=item.id;f.scrollIntoView({behavior:"smooth",block:"start");}
+    if(action.startsWith("edit-")){const f=root.querySelector(isService?"#psServiceForm":"#psProjectForm");f.reset();f.classList.remove("hidden");for(const [k,v] of Object.entries(item)){if(f.elements[k])f.elements[k].value=Array.isArray(v)?v.join(", "):v??"";}f.elements.id.value=item.id;f.scrollIntoView({behavior:"smooth",block:"start"});}
   });
   try{await refresh();}catch(err){root.innerHTML='<div class="ps-empty">Partner Studio could not load: '+esc(err.message||"Please refresh and try again.")+'</div>';}
 }
