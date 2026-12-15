@@ -6,6 +6,7 @@ on:
       - main
       - feat/general-partner-system
       - fix/partner-invite-role-assignment
+      - feat/partner-studio-cms
       - site-redesign/2026-11-22
       - premium-live-site-refinement-2026-11-24
   pull_request:
