@@ -61,7 +61,7 @@ export async function initPartnerWorkspace(db, user) {
         if (upload.error) throw upload.error;
         avatarUrl = db.storage.from("partner-assets").getPublicUrl(path).data.publicUrl;
       }
-      const slug = slugify(displayName) || slugify(user.email?.split("@")[0]) || user.id.slice(0,8);
+      const slug = (slugify(displayName) || slugify(user.email?.split("@")[0]) || "partner") + "-" + user.id.slice(0,6);
       const payload = {
         owner_id:user.id, display_name:displayName, brand_title:brandTitle, slug,
         avatar_url:avatarUrl, bio:String(values.get("bio") || "").trim(),
