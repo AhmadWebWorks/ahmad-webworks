@@ -68,7 +68,15 @@
       { id: "progress", label: "Make progress on one assigned quest", xp: 40 },
       { id: "update", label: "Update your profile or portfolio", xp: 30 }
     ];
-    function todayKey() { return "awDailyQuests:" + new Date().toISOString().slice(0, 10); }
+    function playerScope() {
+      var role = (($("#roleText") || {}).textContent || "guest").trim().toLowerCase();
+      var name = (($("#welcome") || {}).textContent || "player").trim().toLowerCase();
+      var area = $("#admin") && !$("#admin").classList.contains("hidden") ? "founder" :
+                 $("#employee") && !$("#employee").classList.contains("hidden") ? "employee" :
+                 $("#partnerWorkspace") && !$("#partnerWorkspace").classList.contains("hidden") ? "partner" : "portal";
+      return area + ":" + role + ":" + name;
+    }
+    function todayKey() { return "awDailyQuests:" + playerScope() + ":" + new Date().toISOString().slice(0, 10); }
     function questState() {
       try { return JSON.parse(localStorage.getItem(todayKey()) || "{}"); } catch (e) { return {}; }
     }
@@ -126,7 +134,13 @@
       var done = questState();
       var hour = new Date().getHours();
       var greet = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-      var html =
+      var isFounder = $("#admin") && !$("#admin").classList.contains("hidden") &&
+                      $("#paStats") && $("#paStats").classList.contains("hidden");
+      var hunter = isFounder ?
+        '<figure class="aw-hunter"><div class="aw-hunter-art" role="img" aria-label="Shadow hunter artwork"></div>' +
+        '<div class="aw-hunter-aura"></div>' +
+        '<figcaption><small>[ SHADOW MONARCH ]</small><b>ARISE.</b><span>Guildmaster\'s domain</span></figcaption></figure>' : "";
+      var html = hunter + '<div class="aw-status-main">' +
         '<div class="aw-sys-head"><span class="aw-sys-title">[ STATUS WINDOW ]</span>' +
         '<span class="aw-sys-clock">' + greet + ' · <span id="aw-clock"></span></span></div>' +
         '<div class="aw-player"><div class="aw-level-badge"><div><small>LEVEL</small><b>' + pr.level + '</b></div></div>' +
@@ -167,6 +181,15 @@
           buildStatus();
           });
         });
+        var hunterEl = $(".aw-hunter", statusEl);
+        if (hunterEl) {
+          hunterEl.addEventListener("mousemove", function (ev) {
+            var r = hunterEl.getBoundingClientRect();
+            var x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
+            hunterEl.style.transform = "perspective(900px) rotateY(" + (x * 7) + "deg) rotateX(" + (-y * 7) + "deg)";
+          });
+          hunterEl.addEventListener("mouseleave", function () { hunterEl.style.transform = ""; });
+        }
         if (lastLevel && pr.level > lastLevel) notify("LEVEL UP", "You have reached Level " + pr.level + ".", true);
         lastLevel = pr.level;
       }

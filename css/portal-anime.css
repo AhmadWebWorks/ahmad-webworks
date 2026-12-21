@@ -250,3 +250,24 @@ table td,table th{padding:15px 14px!important;border-bottom:1px solid rgba(87,21
 #login .btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);
   background-size:220% 100%;animation:awShine 2.8s linear infinite}
 @media(max-width:900px){#aw-status-window:has(.aw-hunter){grid-template-columns:1fr}.aw-hunter{min-height:340px;max-height:440px}}
+
+/* ---- v4: living dashboard ---- */
+body:has(.portal):before{animation:awAurora 16s ease-in-out infinite alternate;background-size:140% 140%}
+@keyframes awAurora{from{background-position:0% 0%}to{background-position:60% 40%}}
+.aw-hunter{transition:transform .35s ease;transform-style:preserve-3d}
+.aw-hunter-aura{position:absolute;inset:auto -10% -6% -10%;height:46%;pointer-events:none;z-index:1;
+  background:radial-gradient(60% 100% at 50% 100%,rgba(139,123,255,.55),rgba(87,215,255,.18) 55%,transparent 75%);
+  filter:blur(6px);animation:awAuraFlame 2.6s ease-in-out infinite alternate}
+@keyframes awAuraFlame{from{opacity:.55;transform:scaleY(.92)}to{opacity:1;transform:scaleY(1.1)}}
+.aw-hunter figcaption{z-index:2}
+.executive-kpi{transition:transform .3s ease,box-shadow .3s ease}
+.executive-kpi:hover{transform:translateY(-5px) scale(1.015);box-shadow:0 22px 44px rgba(0,0,0,.55),0 0 38px rgba(87,215,255,.3)!important}
+.executive-nav .tab.active{animation:awTabGlow 2.8s ease-in-out infinite}
+@keyframes awTabGlow{0%,100%{box-shadow:inset 3px 0 0 var(--sys-cyan),0 0 14px rgba(87,215,255,.14)}50%{box-shadow:inset 3px 0 0 var(--sys-cyan),0 0 30px rgba(87,215,255,.34)}}
+#welcome{animation:awNameGlow 3.4s ease-in-out infinite}
+@keyframes awNameGlow{0%,100%{text-shadow:0 0 14px rgba(87,215,255,.25)}50%{text-shadow:0 0 30px rgba(139,123,255,.65)}}
+.aw-level-badge{animation:awBadgePulse 3s ease-in-out infinite}
+@keyframes awBadgePulse{0%,100%{box-shadow:0 0 22px rgba(87,215,255,.25),inset 0 0 24px rgba(87,215,255,.14)}50%{box-shadow:0 0 44px rgba(139,123,255,.55),inset 0 0 30px rgba(139,123,255,.3)}}
+.portal-quick-card .portal-card-icon{display:inline-block;animation:awIconFloat 3.2s ease-in-out infinite}
+@keyframes awIconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.aw-daily label.done{border-color:rgba(232,196,118,.55);background:rgba(232,196,118,.08)}
