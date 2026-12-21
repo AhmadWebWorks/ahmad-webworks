@@ -154,3 +154,6 @@ p{color:var(--muted)}
 
 .home-page .hero-tags{justify-content:flex-start;text-align:left}
 .home-page .hero-content .hero-tags{margin-left:0;margin-right:auto}
+
+.about-quote{background:rgba(198,161,91,.07);border-color:rgba(198,161,91,.3)}
+.portfolio-art{background:linear-gradient(150deg,#141722,#0b0d13)}

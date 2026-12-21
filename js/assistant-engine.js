@@ -168,6 +168,15 @@
     if (/^(thanks|thank you|thx|jazakallah|jazak allah)$/.test(q))
       return result("You're welcome! Let me know if you'd like help with a website project.", "thanks", 1, []);
 
+    // Hard guards (2026-12-22): these intents must never fall through to
+    // scraped page-chunk retrieval, which mixed unrelated topics live.
+    if (/\b(how long|timeline|deadline|delivery time|turnaround|duration|when can you deliver|when will you deliver|when is it ready)\b/.test(q) && !/\bmerivo\b/.test(q))
+      return result("There is no standard delivery time I can quote honestly. Your timeline is agreed before work begins, after the pages, content and features are understood. Share your project details and Ahmad will confirm a realistic schedule: https://ahmadwebworks.dev/contact.html", "timeline", 1, []);
+    if (/\b(show|see|view|share)\b[^.?!]*\b(work|portfolio|projects|examples)\b/.test(q) || /^(portfolio|your work|projects|examples)\??$/.test(q))
+      return result("Our live work includes Dua Boutique, an e-commerce website with WhatsApp ordering, and Merivo, a business operations platform. You can see both, plus labelled design concepts, here: https://ahmadwebworks.dev/portfolio.html", "portfolio", 1, []);
+    if (/\b(where are you based|where is .* based|your location|based in|located)\b/.test(q))
+      return result("Ahmad WebWorks is a founder-led independent studio serving clients in Pakistan & worldwide, working remotely. You deal directly with the founder throughout your project.", "business", 1, []);
+
     // Small, explicit fixes for the remaining questions from the latest live test.
     if (/\bmerivo\b/.test(q) && /\b(notification|notifications|email alert|low stock alert|weekly digest)\b/.test(q))
       return result("In the public Merivo demo, order notifications, low-stock alerts and the weekly digest are simulated preference toggles. No emails are sent by these demo settings.", "policy", 1, knowledge.filter(r => r && r.id === "merivo-notifications").map(r => r.id));
