@@ -199,3 +199,8 @@ table td,table th{padding:15px 14px!important;border-bottom:1px solid rgba(87,21
   .aw-level-badge:before,.aw-xp-fill:after{animation:none!important}
   #aw-sys-particles{display:none}
 }
+
+.recovery-card h1{font-size:clamp(1.9rem,6vw,2.6rem)!important;line-height:1.08}
+.recovery-card{width:min(520px,94%)!important;padding:36px!important}
+#login .muted{margin-top:14px}
+#login form{margin-bottom:6px}
