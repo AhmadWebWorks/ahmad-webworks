@@ -16,7 +16,7 @@ body::before{opacity:.5}
 body::after{opacity:.35}
 ::selection{background:#c6a15b;color:#14100a}
 .container{width:min(1220px,92%)}
-.section{padding:clamp(84px,10vw,140px) 0}
+.section{padding:clamp(64px,7vw,96px) 0}
 h1,h2,h3{letter-spacing:-.03em;color:var(--text)}
 h1{font-weight:600;line-height:1.02}
 h2{font-weight:600;line-height:1.08}
@@ -66,7 +66,7 @@ p{color:var(--muted)}
 /* Cards — solid, hairline, one radius; reset legacy ::before mask/glow */
 .service-card,.project-card,.portfolio-card,.why-card,.path-card,.journey-card,
 .engagement-card,.detail-card,.contact-card,.brief-card,.case-study-feature,
-.studio-note-grid>* ,.expect-panel,.faq-item,.work-step,.step{
+.expect-panel,.faq-item,.work-step,.step{
   background:linear-gradient(180deg,var(--premium-panel-2),var(--premium-panel));
   border:1px solid var(--premium-line);border-radius:22px;box-shadow:none;backdrop-filter:none}
 .service-card::before,.project-card::before,.path-card::before,.why-card::before{
@@ -122,3 +122,32 @@ p{color:var(--muted)}
   .reveal{transform:none;transition:none}
   .btn,.service-card,.portfolio-card,.path-card,.detail-card{transition:none}
 }
+
+/* Live QA fixes (2026-12-22) */
+.studio-note-grid{background:linear-gradient(150deg,#12141d,#0b0d13);border:1px solid rgba(198,161,91,.28);border-radius:28px}
+.studio-proof-list article{background:rgba(243,238,227,.03);border:1px solid var(--premium-line);border-radius:16px}
+.studio-proof-list article>span{color:var(--premium-gold)}
+.projects-grid{grid-template-columns:repeat(2,1fr)}
+@media (max-width:640px){.projects-grid{grid-template-columns:1fr}}
+.hero-actions{flex-wrap:wrap;gap:.8rem}
+.hero-actions .btn-lg{padding:.95rem 1.5rem}
+.hero-tags{justify-content:flex-start;text-align:left;flex-wrap:wrap}
+.reveal{transform:translateY(12px);transition:opacity .45s ease,transform .45s cubic-bezier(.22,.61,.36,1)}
+/* Partners pages: hero + directory premium treatment */
+.partner-page{padding-top:150px;min-height:70vh}
+.partner-hero{max-width:1040px;margin:0 auto;padding:0 20px 44px}
+.partner-hero h1{font-size:clamp(2.6rem,5.4vw,4.4rem);text-transform:none;margin:18px 0 14px}
+.partner-hero .section-sub{max-width:640px}
+.partner-directory-row{background:linear-gradient(180deg,var(--premium-panel-2),var(--premium-panel));border:1px solid var(--premium-line);border-radius:22px;box-shadow:none}
+.partner-directory-row:hover{border-color:rgba(198,161,91,.45);background:linear-gradient(180deg,#141722,#0d0f16)}
+.partner-directory-dp{border:2px solid rgba(198,161,91,.55);background:#171a24;object-position:center}
+.partner-directory-initial{color:var(--accent-2)}
+.partner-directory-info p{color:var(--muted)}
+.partner-directory-info .partner-skills span,.partner-skills span{border:1px solid rgba(198,161,91,.32);color:#e9e3d3;background:rgba(198,161,91,.07)}
+.partner-tag{color:var(--premium-gold);letter-spacing:.16em}
+.partner-directory-link,.team-profile-link{color:var(--accent-2)}
+.partner-service-card,.partner-project-card{background:linear-gradient(180deg,var(--premium-panel-2),var(--premium-panel));border:1px solid var(--premium-line);border-radius:20px}
+.partner-service-card p,.partner-project-card p,.partner-profile-bio{color:var(--muted)}
+.partner-public-links a{color:var(--accent-2)}
+.partner-profile-hero .partner-avatar{border:2px solid rgba(198,161,91,.55);background:#171a24;color:var(--accent-2);box-shadow:none}
+.partner-empty{color:var(--muted)}

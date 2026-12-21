@@ -66,3 +66,6 @@
   .aw-chat-message.is-pending p::after{animation:none;content:"…"}
   .aw-chat-launcher:hover{transform:none}
 }
+
+.aw-chat-input{overflow-y:hidden;scrollbar-width:none}
+.aw-chat-input::-webkit-scrollbar{display:none}

@@ -6,7 +6,7 @@
   "use strict";
   try {
     var FOLLOW_UPS = [
-      "What services do you offer?",
+      "How long does a website take?",
       "How much does a website cost?",
       "Show me your work"
     ];
