@@ -1,0 +1,68 @@
+/* Ahmad WebWorks Assistant — Premium reskin (2026-12-22)
+   Loaded AFTER assistant-widget.css. Visual only: no engine, endpoint,
+   storage-key, class or lead-form changes. */
+:root{--aw-chat-bg:#0a0b10;--aw-chat-panel:#10131c;--aw-chat-line:rgba(243,238,227,.12);
+  --aw-chat-text:#f3eee3;--aw-chat-muted:#aaa397;--aw-chat-blue:#c6a15b;--aw-chat-purple:#e3c98f}
+.aw-assistant{font-family:Inter,system-ui,sans-serif}
+.aw-chat-launcher{background:#f3eee3;color:#14100a;border:1px solid rgba(243,238,227,.6);
+  box-shadow:0 18px 44px -14px rgba(0,0,0,.75)}
+.aw-chat-launcher:hover{transform:translateY(-2px);box-shadow:0 22px 50px -14px rgba(0,0,0,.85)}
+.aw-chat-launcher-icon{background:rgba(198,161,91,.18);color:#7a5c22}
+@media (min-width:769px){
+  .aw-assistant:not(.is-open) .aw-chat-launcher{width:auto;padding:9px 18px 9px 10px;justify-content:flex-start}
+  .aw-assistant:not(.is-open) .aw-chat-launcher-label{display:inline;font-weight:600}
+}
+.aw-chat-window{border:1px solid rgba(198,161,91,.32);border-radius:24px;background:var(--aw-chat-bg);
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.9)}
+.aw-chat-header{background:linear-gradient(140deg,rgba(198,161,91,.16),rgba(198,161,91,.04));
+  border-bottom:1px solid var(--aw-chat-line)}
+.aw-chat-avatar{background:linear-gradient(135deg,#e3c98f,#c6a15b);color:#171207;box-shadow:none;border-radius:14px}
+.aw-chat-heading strong{color:var(--aw-chat-text)}
+.aw-chat-status{color:var(--aw-chat-muted)}
+.aw-chat-status-dot{background:#c6a15b}
+.aw-chat-close{width:40px;height:40px;border-radius:12px;color:var(--aw-chat-text);
+  border:1px solid var(--aw-chat-line);background:rgba(243,238,227,.05)}
+.aw-chat-messages{scrollbar-width:thin;scrollbar-color:rgba(198,161,91,.45) transparent}
+.aw-chat-messages::-webkit-scrollbar{width:6px}
+.aw-chat-messages::-webkit-scrollbar-thumb{background:rgba(198,161,91,.4);border-radius:99px}
+.aw-chat-date{color:#7d7769}
+.aw-chat-message{background:#12151f;border:1px solid var(--aw-chat-line);color:#e9e3d3;
+  border-radius:6px 18px 18px 18px;font-size:14px;line-height:1.65}
+.aw-chat-message p{white-space:pre-line}
+.aw-chat-message.is-user{background:rgba(198,161,91,.16);border-color:rgba(198,161,91,.4);
+  border-radius:18px 6px 18px 18px;color:#f3eee3}
+.aw-chat-message a{color:#e3c98f}
+.aw-chat-message a.aw-chat-action{background:#f3eee3;color:#14100a;border-color:#f3eee3;border-radius:999px}
+.aw-chat-message a.aw-chat-action:hover{background:#c6a15b;border-color:#c6a15b}
+.aw-chat-message.is-pending p::after{content:"";display:inline-block;width:1.2em;text-align:left;
+  animation:awPremiumDots 1.2s steps(4,end) infinite}
+@keyframes awPremiumDots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.aw-chat-chip{min-height:38px;padding:9px 14px;border-radius:999px;color:#e9e3d3;
+  border:1px solid rgba(198,161,91,.4);background:rgba(198,161,91,.08);font-size:12.5px}
+.aw-chat-chip:hover{background:rgba(198,161,91,.18);border-color:rgba(198,161,91,.65)}
+.aw-chat-notice{color:#8f897c;border-color:var(--aw-chat-line);background:rgba(243,238,227,.03)}
+.aw-chat-form{background:#0c0e14;border-top:1px solid var(--aw-chat-line);
+  padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.aw-chat-input{background:#12151f;border:1px solid var(--aw-chat-line);color:var(--aw-chat-text);
+  border-radius:16px;font-size:16px}
+.aw-chat-input::placeholder{color:#7d7769}
+.aw-chat-send{background:#f3eee3;color:#14100a;border-radius:16px;width:46px;height:46px;flex-basis:46px}
+.aw-chat-send:hover{background:#c6a15b;filter:none}
+.aw-chat-powered{background:#0c0e14;color:#6f6a5e}
+.aw-chat-message.aw-lead-card{background:#10131c}
+.aw-lead-title{color:var(--aw-chat-text)}
+.aw-lead-form label{color:#d8d2c2;font-size:12.5px}
+.aw-lead-form input:not([type=checkbox]),.aw-lead-form textarea,.aw-lead-form select{
+  background:#0b0d13;border:1px solid var(--aw-chat-line);color:var(--aw-chat-text);
+  border-radius:12px;font-size:16px;padding:11px 12px}
+.aw-lead-form input:focus,.aw-lead-form textarea:focus,.aw-lead-form select:focus{
+  border-color:#c6a15b;box-shadow:0 0 0 3px rgba(198,161,91,.18)}
+.aw-lead-form select option{color:#f3eee3;background:#0b0d13}
+.aw-lead-submit{background:#f3eee3;color:#14100a;border-radius:999px;padding:13px;font-size:13.5px}
+.aw-lead-help{color:#98927f}
+.aw-chat-launcher:focus-visible,.aw-chat-close:focus-visible,.aw-chat-send:focus-visible,
+.aw-chat-chip:focus-visible,.aw-chat-input:focus-visible{outline:2px solid #c6a15b;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  .aw-chat-message.is-pending p::after{animation:none;content:"…"}
+  .aw-chat-launcher:hover{transform:none}
+}
