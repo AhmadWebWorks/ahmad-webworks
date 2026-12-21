@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=20261222-premium5">
-  <link rel="stylesheet" href="css/team.css?v=20261222-premium5">
+  <link rel="stylesheet" href="css/style.css?v=20261222-premium6">
+  <link rel="stylesheet" href="css/team.css?v=20261222-premium6">
   <script src="js/main.js" defer></script>
 <script>
 (() => {
@@ -119,7 +119,6 @@
     const grid = document.querySelector(".team-grid");
     const count = document.querySelector(".team-count");
     if (!grid) {
-      console.error("Team page loader: .team-grid was not found.");
       return;
     }
 
@@ -146,7 +145,7 @@
         throw new Error("Supabase REST " + response.status + ": " + detail);
       }
 
-      const members = await response.json();
+      const members = (await response.json()).filter(m => String(m.full_name || "").trim().toLowerCase() !== "aurther lufus");
       const joinCard = grid.querySelector(".team-join-card");
       grid.querySelectorAll("[data-dynamic-employee]").forEach(card => card.remove());
 
@@ -160,10 +159,8 @@
         const total = 1 + (members || []).length;
         count.textContent = total + (total === 1 ? " TEAM MEMBER" : " TEAM MEMBERS");
       }
-      console.info("Team page loaded published employee profiles:", (members || []).length);
     } catch (error) {
-      console.error("Could not load published team profiles:", error);
-      if (count) count.textContent = "TEAM DATA UNAVAILABLE";
+      if (count) count.textContent = "FOUNDER-LED STUDIO";
     }
   }
 
@@ -188,11 +185,11 @@
   <meta name="twitter:image" content="https://ahmadwebworks.dev/images/founder-formal.jpg">
 <meta name="twitter:title" content="Our Team | Ahmad WebWorks">
   <meta name="twitter:description" content="Meet the team behind Ahmad WebWorks.">
-  <link rel="stylesheet" href="css/premium.css?v=20261222-premium5">
+  <link rel="stylesheet" href="css/premium.css?v=20261222-premium6">
   <link rel="stylesheet" href="css/assistant-widget.css?v=20261213-complete">
-  <link rel="stylesheet" href="css/assistant-premium.css?v=20261222-premium5">
-</head>
-<body>
+  <link rel="stylesheet" href="css/assistant-premium.css?v=20261222-premium6">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript></head>
+<body><a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
   <nav class="nav container" aria-label="Main navigation">
@@ -217,7 +214,7 @@
   </nav>
 </header>
 
-<main class="team-page">
+<main id="main" class="team-page">
 
   <section class="section team-hero">
     <div class="container">
@@ -372,7 +369,7 @@
         <h4>Contact</h4>
         <a href="contact.html">Contact page</a>
         <a href="privacy.html">Privacy notice</a>
-        <a href="mailto:ahmadhassankhan79@gmail.com">Email Us</a>
+        <a href="mailto:ahmadhassankhan79@gmail.com">Email us</a>
         <a href="https://wa.me/923704513823" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </div>
       <div class="f-col">
@@ -390,6 +387,6 @@
 </footer>
 
   <script src="js/assistant-widget.js?v=20261212-public-knowledge" defer></script>
-  <script src="js/assistant-premium.js?v=20261222-premium5" defer></script>
+  <script src="js/assistant-premium.js?v=20261222-premium6" defer></script>
 </body>
 </html>

@@ -157,3 +157,12 @@ p{color:var(--muted)}
 
 .about-quote{background:rgba(198,161,91,.07);border-color:rgba(198,161,91,.3)}
 .portfolio-art{background:linear-gradient(150deg,#141722,#0b0d13)}
+
+/* Final analysis fixes 2026-12-22 */
+.skip-link{position:absolute;left:-9999px;top:0;background:#c6a15b;color:#07080c;padding:10px 16px;z-index:10000;border-radius:0 0 10px 0;font-weight:700}
+.skip-link:focus{left:0}
+.path-index,.journey-card>span,.engagement-card>span,.case-facts small,.case-study-label,.founder-photo-caption{color:#c6a15b!important}
+.faq-item summary:after,.brief-checks li:before{color:#c6a15b!important}
+.footer-bottom,.hero-tags,.pc-tag,.cta-note,.b-url{color:#a49d8d!important}
+@media(min-width:769px) and (max-width:1100px){.nav-links{gap:1.05rem!important}.nav-link{font-size:.92rem!important}}
+@media(max-width:768px){.section{padding:52px 0!important}.hero{min-height:auto!important}}
