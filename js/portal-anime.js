@@ -7,7 +7,7 @@
   try {
     var $ = function (s, r) { return (r || document).querySelector(s); };
     var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-    var num = function (el) { var n = parseInt(el && el.textContent, 10); return isNaN(n) ? 0 : n; };
+    var num = function (el) { if (!el) return 0; var v = el.dataset && el.dataset.awFinal ? el.dataset.awFinal : el.textContent; var n = parseInt(v, 10); return isNaN(n) ? 0 : n; };
 
     /* ---------- particle aura ---------- */
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -111,7 +111,9 @@
     function buildStatus() {
       var workspace = $("#workspace");
       if (!workspace || workspace.classList.contains("hidden")) return;
-      if (!statusEl) {
+      $$("#aw-status-window").forEach(function (el, i) { if (i > 0) el.remove(); });
+      statusEl = $("#aw-status-window") || statusEl;
+      if (!statusEl || !statusEl.isConnected) {
         statusEl = document.createElement("section");
         statusEl.id = "aw-status-window";
         statusEl.setAttribute("aria-label", "Player status window");
@@ -142,7 +144,7 @@
         QUESTS.map(function (q) {
           return '<label class="' + (done[q.id] ? "done" : "") + '"><input type="checkbox" data-quest="' + q.id + '"' +
                  (done[q.id] ? " checked" : "") + '><span>' + q.label + '</span><span class="aw-xp-tag">+' + q.xp + ' EXP</span></label>';
-        }).join("") + '</div>';
+        }).join("") + '</div></div>';
       if (statusEl.dataset.sig !== html) {
         statusEl.dataset.sig = html;
         statusEl.innerHTML = html;
@@ -161,7 +163,8 @@
             var q = QUESTS.filter(function (x) { return x.id === box.dataset.quest; })[0];
             if (box.checked && q) notify("QUEST COMPLETE", q.label + "  ·  +" + q.xp + " EXP", true);
             statusEl.dataset.sig = "";
-            buildStatus();
+            $$("#aw-status-window").forEach(function (el, i) { if (i > 0) el.remove(); });
+          buildStatus();
           });
         });
         if (lastLevel && pr.level > lastLevel) notify("LEVEL UP", "You have reached Level " + pr.level + ".", true);
@@ -194,7 +197,7 @@
       $$(".executive-kpi strong,.stat b").forEach(function (el) {
         var target = num(el);
         if (!target || counted.has(el)) return;
-        counted.add(el);
+        counted.add(el); el.dataset.awFinal = target;
         var start = null;
         function step(ts) {
           if (!start) start = ts;
@@ -229,6 +232,49 @@
       if (tab) notify("SYSTEM", "Entering: " + tab.textContent.replace(/\d\s*$/, "").trim());
     });
 
+    /* ---------- awakening sequence ---------- */
+    var awakened = false;
+    function awakening() {
+      if (awakened) return; awakened = true;
+      var ov = document.createElement("div");
+      ov.id = "aw-awakening";
+      ov.innerHTML = '<div class="aw-awake-rings"><i></i><i></i><i></i></div>' +
+        '<small>[ SYSTEM ]</small><h2>AWAKENING</h2><p>Player authentication complete.<br>Welcome back, Guildmaster.</p>' +
+        '<span>CLICK TO ENTER</span>';
+      document.body.appendChild(ov);
+      function close() { ov.classList.add("aw-out"); setTimeout(function () { ov.remove(); }, 650); }
+      ov.addEventListener("click", close);
+      setTimeout(close, 3000);
+    }
+    /* login typing readout */
+    (function () {
+      var visual = $(".aw-system-login-visual");
+      if (!visual || $(".aw-typing", visual)) return;
+      var line = document.createElement("div");
+      line.className = "aw-typing";
+      visual.appendChild(line);
+      var lines = ["> Scanning player credentials…", "> Gate status: STABLE", "> System ready. Awaiting hunter."];
+      var li = 0, ci = 0;
+      (function type() {
+        if (!line.isConnected) return;
+        var text = lines[li];
+        line.textContent = text.slice(0, ci) + "▌";
+        ci += 1;
+        if (ci > text.length + 14) { ci = 0; li = (li + 1) % lines.length; }
+        setTimeout(type, ci > text.length ? 90 : 42);
+      })();
+    })();
+    /* tab entrance animation */
+    document.addEventListener("click", function (e) {
+      var tab = e.target.closest ? e.target.closest("[data-tab]") : null;
+      if (!tab) return;
+      setTimeout(function () {
+        $$(".executive-page:not(.hidden)").forEach(function (page) {
+          page.classList.remove("aw-page-in"); void page.offsetWidth; page.classList.add("aw-page-in");
+        });
+      }, 30);
+    });
+
     /* ---------- observe + refresh ---------- */
     var welcomed = false, pending = false;
     function refresh() {
@@ -240,8 +286,9 @@
           var ws = $("#workspace");
           if (ws && !ws.classList.contains("hidden") && !welcomed) {
             welcomed = true;
-            notify("SYSTEM", "Welcome, Player. Your status window has been updated.", true);
+            awakening();
           }
+          $$("#aw-status-window").forEach(function (el, i) { if (i > 0) el.remove(); });
           buildStatus();
           decorateQuests();
           animateCounters();
