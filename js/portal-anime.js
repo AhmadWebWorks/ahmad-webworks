@@ -76,7 +76,7 @@
                  $("#partnerWorkspace") && !$("#partnerWorkspace").classList.contains("hidden") ? "partner" : "portal";
       return area + ":" + role + ":" + name;
     }
-    function todayKey() { return "awDailyQuests:" + playerScope() + ":" + new Date().toISOString().slice(0, 10); }
+    function todayKey() { var d = new Date(); var local = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); return "awDailyQuests:" + playerScope() + ":" + local; }
     function questState() {
       try { return JSON.parse(localStorage.getItem(todayKey()) || "{}"); } catch (e) { return {}; }
     }
@@ -107,11 +107,15 @@
       }
       var done = questState();
       QUESTS.forEach(function (q) { if (done[q.id]) xp += q.xp; });
+      var founderPeak = $("#admin") && !$("#admin").classList.contains("hidden") &&
+                        $("#paStats") && $("#paStats").classList.contains("hidden");
       var level = Math.max(1, Math.floor(Math.sqrt(xp / 90)) + 1);
+      if (founderPeak) { level = 100; xp = 999999; }
       var curBase = Math.pow(level - 1, 2) * 90, nextBase = Math.pow(level, 2) * 90;
-      var pct = Math.min(100, Math.round(((xp - curBase) / (nextBase - curBase)) * 100));
-      var rank = level >= 12 ? "S" : level >= 9 ? "A" : level >= 7 ? "B" : level >= 5 ? "C" : level >= 3 ? "D" : "E";
-      var title = rank === "S" ? "Shadow Guildmaster" : rank === "A" ? "Elite Hunter" :
+      var pct = founderPeak ? 100 : Math.min(100, Math.round(((xp - curBase) / (nextBase - curBase)) * 100));
+      if (founderPeak) nextBase = xp;
+      var rank = founderPeak ? "SOVEREIGN" : level >= 12 ? "S" : level >= 9 ? "A" : level >= 7 ? "B" : level >= 5 ? "C" : level >= 3 ? "D" : "E";
+      var title = founderPeak ? "Shadow Sovereign — Guildmaster" : rank === "S" ? "Shadow Guildmaster" : rank === "A" ? "Elite Hunter" :
                   rank === "B" ? "Seasoned Hunter" : rank === "C" ? "Rising Hunter" :
                   rank === "D" ? "Awakened Hunter" : "Newly Awakened";
       return { xp: xp, level: level, pct: pct, rank: rank, title: title, stats: stats, nextBase: nextBase };
@@ -138,16 +142,16 @@
                       $("#paStats") && $("#paStats").classList.contains("hidden");
       var hunter = isFounder ?
         '<figure class="aw-hunter"><div class="aw-hunter-art" role="img" aria-label="Shadow hunter artwork"></div>' +
-        '<div class="aw-hunter-aura"></div>' +
+        '<div class="aw-hunter-aura"></div><div class="aw-hunter-eyes"></div><div class="aw-hunter-runes"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="aw-hunter-slash"></div>' +
         '<figcaption><small>[ SHADOW MONARCH ]</small><b>ARISE.</b><span>Guildmaster\'s domain</span></figcaption></figure>' : "";
       var html = hunter + '<div class="aw-status-main">' +
         '<div class="aw-sys-head"><span class="aw-sys-title">[ STATUS WINDOW ]</span>' +
         '<span class="aw-sys-clock">' + greet + ' · <span id="aw-clock"></span></span></div>' +
         '<div class="aw-player"><div class="aw-level-badge"><div><small>LEVEL</small><b>' + pr.level + '</b></div></div>' +
         '<div class="aw-player-main"><p class="aw-player-name"></p>' +
-        '<p class="aw-player-class"><span class="aw-rank-title">' + pr.rank + '-RANK · ' + pr.title + '</span> — <span class="aw-role"></span></p>' +
+        '<p class="aw-player-class"><span class="aw-rank-title">' + (pr.rank === "SOVEREIGN" ? "SOVEREIGN GRADE" : pr.rank + "-RANK") + ' · ' + pr.title + '</span> — <span class="aw-role"></span></p>' +
         '<div class="aw-xp-track"><div class="aw-xp-fill"></div></div>' +
-        '<div class="aw-xp-label"><span>EXP ' + pr.xp + '</span><span>NEXT LEVEL ' + pr.nextBase + ' EXP</span></div></div></div>' +
+        '<div class="aw-xp-label"><span>EXP ' + pr.xp + '</span><span>' + (pr.level >= 100 ? "MAX LEVEL — PEAK" : "NEXT LEVEL " + pr.nextBase + " EXP") + '</span></div></div></div>' +
         '<div class="aw-stats">' + pr.stats.map(function (s) {
           var v = typeof s[1] === "number" ? s[1] : 0;
           return '<div class="aw-stat"><small>' + s[0] + '</small><b>' + s[1] + '</b>' +
@@ -159,8 +163,8 @@
           return '<label class="' + (done[q.id] ? "done" : "") + '"><input type="checkbox" data-quest="' + q.id + '"' +
                  (done[q.id] ? " checked" : "") + '><span>' + q.label + '</span><span class="aw-xp-tag">+' + q.xp + ' EXP</span></label>';
         }).join("") + '</div></div>';
-      if (statusEl.dataset.sig !== html) {
-        statusEl.dataset.sig = html;
+      if (statusEl.dataset.sig !== html + name + role) {
+        statusEl.dataset.sig = html + name + role;
         statusEl.innerHTML = html;
         $(".aw-player-name", statusEl).textContent = name;
         $(".aw-role", statusEl).textContent = role;
@@ -256,13 +260,12 @@
     });
 
     /* ---------- awakening sequence ---------- */
-    var awakened = false;
     function awakening() {
-      if (awakened) return; awakened = true;
+      var old = $("#aw-awakening"); if (old) old.remove();
       var ov = document.createElement("div");
       ov.id = "aw-awakening";
       ov.innerHTML = '<div class="aw-awake-rings"><i></i><i></i><i></i></div>' +
-        '<small>[ SYSTEM ]</small><h2>AWAKENING</h2><p>Player authentication complete.<br>Welcome back, Guildmaster.</p>' +
+        '<small>[ SYSTEM ]</small><h2>AWAKENING</h2><p>Player authentication complete.<br>Welcome back, " + ((($("#admin") && !$("#admin").classList.contains("hidden") && $("#paStats") && $("#paStats").classList.contains("hidden")) ? "Guildmaster" : "Hunter") + ".</p>' +
         '<span>CLICK TO ENTER</span>';
       document.body.appendChild(ov);
       function close() { ov.classList.add("aw-out"); setTimeout(function () { ov.remove(); }, 650); }
@@ -299,7 +302,7 @@
     });
 
     /* ---------- observe + refresh ---------- */
-    var welcomed = false, pending = false;
+    var pending = false, wasVisible = false;
     function refresh() {
       if (pending) return;
       pending = true;
@@ -307,10 +310,9 @@
         pending = false;
         try {
           var ws = $("#workspace");
-          if (ws && !ws.classList.contains("hidden") && !welcomed) {
-            welcomed = true;
-            awakening();
-          }
+          var visibleNow = !!(ws && !ws.classList.contains("hidden"));
+          if (visibleNow && !wasVisible) awakening();
+          wasVisible = visibleNow;
           $$("#aw-status-window").forEach(function (el, i) { if (i > 0) el.remove(); });
           buildStatus();
           decorateQuests();

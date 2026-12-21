@@ -271,3 +271,35 @@ body:has(.portal):before{animation:awAurora 16s ease-in-out infinite alternate;b
 .portal-quick-card .portal-card-icon{display:inline-block;animation:awIconFloat 3.2s ease-in-out infinite}
 @keyframes awIconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .aw-daily label.done{border-color:rgba(232,196,118,.55);background:rgba(232,196,118,.08)}
+
+.aw-hunter{order:2}.aw-status-main{order:1}
+
+/* ---- v6: ultra hunter motion, sovereign grade ---- */
+.aw-hunter-art{animation:awHunterUltra 9s ease-in-out infinite!important}
+@keyframes awHunterUltra{
+  0%,100%{transform:scale(1.04) translateY(0) rotate(0deg);filter:saturate(1.05)}
+  22%{transform:scale(1.09) translateY(-12px) rotate(-.6deg);filter:saturate(1.25) brightness(1.06)}
+  48%{transform:scale(1.13) translateY(-4px) translateX(-6px);filter:saturate(1.4) brightness(1.1)}
+  72%{transform:scale(1.08) translateY(-16px) rotate(.6deg);filter:saturate(1.2)}
+}
+.aw-hunter-eyes{position:absolute;left:38%;top:21%;width:24%;height:5%;z-index:1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(190,140,255,.95),rgba(139,123,255,.45) 55%,transparent 75%);
+  filter:blur(5px);mix-blend-mode:screen;animation:awEyeGlow 2.4s ease-in-out infinite}
+@keyframes awEyeGlow{0%,100%{opacity:.35;transform:scaleX(.9)}50%{opacity:1;transform:scaleX(1.18)}}
+.aw-hunter-runes{position:absolute;inset:0;z-index:1;pointer-events:none}
+.aw-hunter-runes i{position:absolute;width:7px;height:7px;border:1px solid rgba(87,215,255,.9);transform:rotate(45deg);
+  box-shadow:0 0 14px rgba(87,215,255,.9);animation:awRuneFloat 4.5s ease-in-out infinite}
+.aw-hunter-runes i:nth-child(1){left:12%;top:66%}.aw-hunter-runes i:nth-child(2){left:84%;top:58%;animation-delay:.7s}
+.aw-hunter-runes i:nth-child(3){left:22%;top:38%;animation-delay:1.3s}.aw-hunter-runes i:nth-child(4){left:76%;top:28%;animation-delay:1.9s}
+.aw-hunter-runes i:nth-child(5){left:58%;top:78%;animation-delay:2.5s}.aw-hunter-runes i:nth-child(6){left:40%;top:52%;animation-delay:3.1s}
+@keyframes awRuneFloat{0%,100%{transform:rotate(45deg) translateY(0);opacity:.35}50%{transform:rotate(225deg) translateY(-22px);opacity:1}}
+.aw-hunter-slash{position:absolute;inset:-20% -60%;z-index:1;pointer-events:none;transform:rotate(18deg);
+  background:linear-gradient(90deg,transparent 46%,rgba(190,140,255,.0) 49%,rgba(220,190,255,.75) 50%,rgba(87,215,255,.25) 51%,transparent 54%);
+  animation:awSlash 6.5s ease-in-out infinite}
+@keyframes awSlash{0%,72%{transform:rotate(18deg) translateX(-55%);opacity:0}80%{opacity:1}92%,100%{transform:rotate(18deg) translateX(55%);opacity:0}}
+.aw-hunter{animation:awHunterFrame 3.6s ease-in-out infinite}
+@keyframes awHunterFrame{0%,100%{box-shadow:0 0 26px rgba(139,123,255,.3)}50%{box-shadow:0 0 58px rgba(139,123,255,.65),0 0 24px rgba(87,215,255,.35)}}
+.aw-rank-title{color:var(--sys-gold)}
+#aw-status-window:has(.aw-hunter){border-color:rgba(232,196,118,.55);box-shadow:0 0 54px rgba(232,196,118,.16),0 24px 60px rgba(0,0,0,.55)}
+#aw-status-window:has(.aw-hunter) .aw-xp-fill{background:linear-gradient(90deg,#b8862e,var(--sys-gold),#fff0c4);box-shadow:0 0 22px rgba(232,196,118,.85)}
+#aw-status-window:has(.aw-hunter) .aw-level-badge{border-color:rgba(232,196,118,.7)}
