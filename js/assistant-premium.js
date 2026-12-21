@@ -73,6 +73,7 @@
       var messages = root.querySelector(".aw-chat-messages");
       if (!input || !form || !messages) return;
       var lastQuestion = "";
+      var asked = {};
       var chipRow = null;
 
       function resize() {
@@ -80,8 +81,14 @@
         input.style.height = Math.min(input.scrollHeight, 120) + "px";
       }
       input.addEventListener("input", resize);
+      input.addEventListener("input", function () { lastQuestion = input.value.trim(); });
+      root.addEventListener("click", function (event) {
+        var chip = event.target.closest ? event.target.closest(".aw-chat-chip") : null;
+        if (chip) lastQuestion = chip.textContent.trim();
+      }, true);
       form.addEventListener("submit", function () {
-        lastQuestion = input.value.trim();
+        if (input.value.trim()) lastQuestion = input.value.trim();
+        if (lastQuestion) asked[lastQuestion.toLowerCase()] = true;
         hideOriginalChips();
         removeChips();
         setTimeout(function () { input.style.height = ""; }, 0);
@@ -114,7 +121,7 @@
         var shown = 0;
         POOL.forEach(function (text) {
           if (shown >= 3) return;
-          if (text.toLowerCase() === lastQuestion.toLowerCase()) return;
+          if (asked[text.toLowerCase()] || text.toLowerCase() === lastQuestion.toLowerCase()) return;
           shown += 1;
           var chip = document.createElement("button");
           chip.type = "button";
