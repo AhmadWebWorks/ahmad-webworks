@@ -1,25 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="Ahmad WebWorks AW monogram">
   <defs>
-    <linearGradient id="a-gradient" x1="13" y1="18" x2="43" y2="62" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#6B7CFF"/>
-      <stop offset="1" stop-color="#7D8BFF"/>
+    <linearGradient id="gold-grad" x1="10" y1="12" x2="70" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F0DCA8"/>
+      <stop offset="0.5" stop-color="#C6A15B"/>
+      <stop offset="1" stop-color="#9A7A3F"/>
     </linearGradient>
+    <radialGradient id="obsidian-glow" cx="50%" cy="20%" r="80%">
+      <stop offset="0" stop-color="#1A1710"/>
+      <stop offset="1" stop-color="#07080C"/>
+    </radialGradient>
   </defs>
-  <rect width="80" height="80" rx="21" fill="#0B0D17"/>
+  <rect width="80" height="80" rx="20" fill="url(#obsidian-glow)"/>
+  <rect x="2" y="2" width="76" height="76" rx="18" fill="none" stroke="url(#gold-grad)" stroke-opacity="0.35" stroke-width="1.5"/>
 
-  <!-- Centered and reduced to preserve clear padding on every side. -->
+  <!-- Centered AW monogram with shared baseline apex -->
   <g transform="translate(5.29 9.58) scale(0.78)">
-    <!-- A's right leg meets the W at one exact shared endpoint. -->
     <path d="M13 60 L32.5 18 L47 60"
-          fill="none" stroke="url(#a-gradient)" stroke-width="7.5"
+          fill="none" stroke="url(#gold-grad)" stroke-width="7.5"
           stroke-linecap="square" stroke-linejoin="miter"/>
     <path d="M21 43 H40"
-          fill="none" stroke="url(#a-gradient)" stroke-width="6.5"
+          fill="none" stroke="url(#gold-grad)" stroke-width="6.5"
           stroke-linecap="square"/>
-
-    <!-- Drawn last so white cleanly covers the A/W junction with no color sliver. -->
     <path d="M47 60 L56.5 34 L66 60 L76 25"
-          fill="none" stroke="#FFFFFF" stroke-width="7.5"
+          fill="none" stroke="#F3EEE3" stroke-width="7.5"
           stroke-linecap="square" stroke-linejoin="miter"/>
   </g>
 </svg>

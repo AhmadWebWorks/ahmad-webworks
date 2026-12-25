@@ -1,1 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520"><defs><linearGradient id="b" x1="0" y1="0" x2="900" y2="520"><stop stop-color="#101B36"/><stop offset="1" stop-color="#111126"/></linearGradient><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6C91FF"/><stop offset="1" stop-color="#9D72FF"/></linearGradient></defs><rect width="900" height="520" rx="28" fill="url(#b)"/><rect x="65" y="42" width="770" height="436" rx="18" fill="#0B1224" stroke="#8CA6FF" stroke-opacity=".25"/><rect x="65" y="42" width="178" height="436" rx="18" fill="#101B34"/><rect x="91" y="68" width="28" height="28" rx="8" fill="url(#a)"/><text x="130" y="88" fill="#F3F6FF" font-family="Arial" font-size="15" font-weight="700">MERIVO</text><g fill="#8290AD" font-family="Arial" font-size="11"><text x="98" y="145">WORKSPACE</text><text x="108" y="180">Overview</text><text x="108" y="214">Products</text><text x="108" y="248">Inventory</text><text x="108" y="282">Orders</text><text x="108" y="316">Customers</text><text x="108" y="350">Analytics</text><text x="108" y="384">Settings</text></g><text x="270" y="88" fill="#F1F4FF" font-family="Arial" font-size="20" font-weight="700">Overview</text><text x="270" y="111" fill="#8290AD" font-family="Arial" font-size="10">Your business at a glance</text><g><rect x="270" y="136" width="165" height="85" rx="10" fill="#151F38"/><rect x="450" y="136" width="165" height="85" rx="10" fill="#151F38"/><rect x="630" y="136" width="175" height="85" rx="10" fill="#151F38"/></g><g fill="#F1F4FF" font-family="Arial" font-size="24" font-weight="700"><text x="287" y="197">128</text><text x="467" y="197">246</text><text x="647" y="197">08</text></g><rect x="270" y="240" width="535" height="210" rx="10" fill="#131D35"/><path d="M292 394 354 370 410 384 472 328 529 348 585 302 642 320 700 279 780 295" stroke="url(#a)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="Merivo business operations SaaS workspace preview">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="900" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D0F14"/>
+      <stop offset="1" stop-color="#08090C"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#F0DCA8"/>
+      <stop offset="1" stop-color="#9A7A3F"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#C6A15B" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#C6A15B" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="18%" r="55%">
+      <stop stop-color="#C6A15B" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#08090C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="520" rx="22" fill="url(#bg)"/>
+  <rect width="900" height="520" rx="22" fill="url(#glow)"/>
+  <!-- App Window -->
+  <rect x="64" y="40" width="772" height="440" rx="16" fill="#0B0D12" stroke="#C6A15B" stroke-opacity="0.28" stroke-width="1.2"/>
+  <!-- Sidebar -->
+  <rect x="64" y="40" width="182" height="440" rx="16" fill="#10131A"/>
+  <rect x="230" y="40" width="16" height="440" fill="#10131A"/>
+  <line x1="246" y1="40" x2="246" y2="480" stroke="#F3EEE3" stroke-opacity="0.08"/>
+  <rect x="90" y="66" width="28" height="28" rx="8" fill="url(#gold)"/>
+  <text x="104" y="85" fill="#14100A" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" text-anchor="middle">M</text>
+  <text x="128" y="85" fill="#F3EEE3" font-family="Inter,Arial,sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.6">MERIVO</text>
+  <text x="90" y="130" fill="#7D7769" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="2">WORKSPACE</text>
+  <!-- Active nav item -->
+  <rect x="82" y="144" width="146" height="32" rx="8" fill="#C6A15B" fill-opacity="0.14" stroke="#C6A15B" stroke-opacity="0.35"/>
+  <rect x="82" y="151" width="3" height="18" rx="1.5" fill="#E3C98F"/>
+  <text x="102" y="164" fill="#F3EEE3" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600">Overview</text>
+  <g fill="#98927F" font-family="Inter,Arial,sans-serif" font-size="11.5">
+    <text x="102" y="200">Products</text>
+    <text x="102" y="234">Inventory</text>
+    <text x="102" y="268">Orders</text>
+    <text x="102" y="302">Customers</text>
+    <text x="102" y="336">Analytics</text>
+    <text x="102" y="370">Settings</text>
+  </g>
+  <rect x="84" y="424" width="142" height="34" rx="9" fill="#161922" stroke="#F3EEE3" stroke-opacity="0.08"/>
+  <text x="100" y="445" fill="#E3C98F" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">FREE · PREMIUM</text>
+  <!-- Main Header -->
+  <text x="278" y="84" fill="#F3EEE3" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700">Overview</text>
+  <text x="278" y="104" fill="#8F897C" font-family="Inter,Arial,sans-serif" font-size="10.5">Unified products, inventory, orders &amp; analytics</text>
+  <rect x="708" y="66" width="96" height="30" rx="15" fill="#F3EEE3"/>
+  <text x="756" y="85" fill="#14100A" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" text-anchor="middle">+ New Order</text>
+  <!-- KPI Cards -->
+  <g>
+    <rect x="278" y="128" width="166" height="86" rx="12" fill="#12151E" stroke="#F3EEE3" stroke-opacity="0.09"/>
+    <text x="296" y="152" fill="#8F897C" font-family="Inter,Arial,sans-serif" font-size="9.5" letter-spacing="1.2">ACTIVE SKUS</text>
+    <text x="296" y="186" fill="#F3EEE3" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="700">128</text>
+    <text x="366" y="186" fill="#C6A15B" font-family="Inter,Arial,sans-serif" font-size="10">TRACKED</text>
+
+    <rect x="458" y="128" width="166" height="86" rx="12" fill="#12151E" stroke="#C6A15B" stroke-opacity="0.3"/>
+    <text x="476" y="152" fill="#C6A15B" font-family="Inter,Arial,sans-serif" font-size="9.5" letter-spacing="1.2">ORDERS</text>
+    <text x="476" y="186" fill="#F3EEE3" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="700">246</text>
+    <text x="546" y="186" fill="#E3C98F" font-family="Inter,Arial,sans-serif" font-size="10">SYNCED</text>
+
+    <rect x="638" y="128" width="166" height="86" rx="12" fill="#12151E" stroke="#F3EEE3" stroke-opacity="0.09"/>
+    <text x="656" y="152" fill="#8F897C" font-family="Inter,Arial,sans-serif" font-size="9.5" letter-spacing="1.2">LOW STOCK</text>
+    <text x="656" y="186" fill="#F3EEE3" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="700">08</text>
+    <text x="712" y="186" fill="#A49D8D" font-family="Inter,Arial,sans-serif" font-size="10">ALERTS</text>
+  </g>
+  <!-- Chart Panel -->
+  <rect x="278" y="232" width="526" height="220" rx="12" fill="#12151E" stroke="#F3EEE3" stroke-opacity="0.09"/>
+  <text x="298" y="260" fill="#F3EEE3" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="600">Revenue &amp; Operations Trend</text>
+  <g stroke="#F3EEE3" stroke-opacity="0.06" stroke-dasharray="4 6">
+    <line x1="298" y1="292" x2="782" y2="292"/>
+    <line x1="298" y1="336" x2="782" y2="336"/>
+    <line x1="298" y1="380" x2="782" y2="380"/>
+    <line x1="298" y1="422" x2="782" y2="422"/>
+  </g>
+  <path d="M298 402 L362 374 L424 386 L486 332 L548 350 L610 302 L674 316 L732 276 L782 292 L782 422 L298 422 Z" fill="url(#area)"/>
+  <path d="M298 402 L362 374 L424 386 L486 332 L548 350 L610 302 L674 316 L732 276 L782 292" fill="none" stroke="url(#gold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="732" cy="276" r="5" fill="#F3EEE3" stroke="#C6A15B" stroke-width="2.5"/>
+</svg>
