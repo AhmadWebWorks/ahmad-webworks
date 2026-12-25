@@ -127,13 +127,18 @@ async function main() {
 
   try {
     for (const width of VIEWPORTS) {
+      // Reuse one browser page per viewport instead of creating/tearing down
+      // 112 independent pages. This keeps the full coverage while reducing
+      // Chromium startup and context-cleanup overhead in GitHub Actions.
+      const page = await browser.newPage({
+        viewport: { width, height: 820 },
+        deviceScaleFactor: 1
+      });
+      try {
       for (const pageName of PAGES) {
-        const page = await browser.newPage({
-          viewport: { width, height: 820 },
-          deviceScaleFactor: 1
-        });
         const pageErrors = [];
-        page.on("pageerror", error => pageErrors.push(error.message));
+        const onPageError = error => pageErrors.push(error.message);
+        page.on("pageerror", onPageError);
 
         try {
           const response = await page.goto(
@@ -281,8 +286,11 @@ async function main() {
         } catch (error) {
           fail(pageName + " test crashed at " + width + "px: " + error.message);
         } finally {
-          await page.close();
+          page.off("pageerror", onPageError);
         }
+      }
+      } finally {
+        await page.close();
       }
     }
   } finally {
